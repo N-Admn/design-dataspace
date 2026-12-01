@@ -35,7 +35,11 @@ export interface MediaSpec {
   annotate?: string
   /** CSS aspect ratio, e.g. '16 / 9'. */
   aspect?: string
+  /** The widest it is shown, in CSS pixels: for a narrow capture, such as a side panel, so it is not blown up to the column width. */
+  maxWidth?: number
   callouts?: Callout[]
+  /** False when the callouts are explained elsewhere, e.g. numbered rows of a field table: the list under the picture is left out. */
+  calloutList?: false
   caption?: string
 }
 
@@ -63,6 +67,10 @@ export interface WalkthroughStep {
   title: string
   text: string
   visual?: MediaSpec
+  /** Two pictures side by side, e.g. a form captured in two parts. */
+  visuals?: MediaSpec[]
+  /** More content inside the step, after its pictures, e.g. the table of the fields it asks for. */
+  blocks?: Block[]
 }
 
 export type Block =
@@ -71,7 +79,8 @@ export type Block =
   | { type: 'steps'; items: string[] }
   | { type: 'defs'; items: { term: string; desc: string }[] }
   | { type: 'note'; tone: 'note' | 'warning'; title?: string; text: string }
-  | { type: 'table'; headers: string[]; rows: string[][] }
+  /** `marks`: the callout number each row is pointed at by in the picture above, or null; shown in the row's first cell. */
+  | { type: 'table'; headers: string[]; rows: string[][]; marks?: (number | null)[] }
   | { type: 'visual'; visual: VisualSpec }
   | { type: 'walkthrough'; steps: WalkthroughStep[] }
   | { type: 'details'; summary: string; blocks: Block[] }

@@ -11,7 +11,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check:layout": "node scripts/layout-matrix.mjs"
+    "check:layout": "node scripts/layout-matrix.mjs",
+    "capture:docs": "node scripts/capture-doc-shots.mjs"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.11",
