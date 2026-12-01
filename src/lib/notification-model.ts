@@ -208,8 +208,6 @@ export function resolveRecipients(
     case 'update.collaborative-content':
     case 'update.collaborative-removed':
     case 'update.collaborative-closed':
-    case 'update.evaluation-assigned':
-    case 'update.evaluation-revoked':
       recipients = event.recipientIds ?? []
       break
   }
@@ -365,7 +363,6 @@ export function deriveItems(
     if (!isInvitee(invitation, persona)) continue
     const id = `invitation:${organisationId}:${invitation.id}`
     const role = organisationRoleLabel(invitation.role)
-    const records = invitation.evaluationScope?.length ?? 0
     const pending = invitation.status === 'pending'
     const at = parseAppTimestamp(invitation.respondedAt ?? invitation.invitedAt).getTime()
     items.push({
@@ -378,7 +375,7 @@ export function deriveItems(
         actorId: 'system',
         at,
         title: `Invitation to join ${organisationName}`,
-        detail: `${organisationName} invited you to join as ${role}.${invitation.role === 'evaluator' && records > 0 ? ` You would review ${records} published record${records === 1 ? '' : 's'}.` : ''}`,
+        detail: `${organisationName} invited you to join as ${role}.`,
         invitationId: invitation.id,
         orgId: organisationId,
       },

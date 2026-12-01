@@ -66,8 +66,6 @@ export type EventType =
   | 'update.collaborative-content'
   | 'update.collaborative-removed'
   | 'update.collaborative-closed'
-  | 'update.evaluation-assigned'
-  | 'update.evaluation-revoked'
 
 export interface NotificationEvent {
   id: string

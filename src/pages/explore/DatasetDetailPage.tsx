@@ -106,11 +106,11 @@ function DatasetDetailPage() {
       <ViewTabs items={VIEWS} value={view} onChange={setView} idPrefix="dataset-detail" label="Dataset views" />
 
       <ViewTabPanel id="data" idPrefix="dataset-detail" active={view === 'data'}>
-        {locked ? <LockedDataPanel files={form.files} what="data" /> : <DatasetDataExplorer datasetId={record.id} files={form.files} />}
+        {locked ? <LockedDataPanel datasetId={record.id} files={form.files} what="data" /> : <DatasetDataExplorer datasetId={record.id} files={form.files} />}
       </ViewTabPanel>
 
       <ViewTabPanel id="visualisations" idPrefix="dataset-detail" active={view === 'visualisations'}>
-        {locked ? <LockedDataPanel files={form.files} what="visualisations" /> : <DatasetVisualisations datasetId={record.id} files={form.files} />}
+        {locked ? <LockedDataPanel datasetId={record.id} files={form.files} what="visualisations" /> : <DatasetVisualisations datasetId={record.id} files={form.files} />}
       </ViewTabPanel>
 
       <ViewTabPanel id="overview" idPrefix="dataset-detail" active={view === 'overview'}>

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Copy, Download, FileImage, Lock, Pencil, Share2 } from 'lucide-react'
+import { Copy, Download, FileImage, Pencil, Share2 } from 'lucide-react'
 import { toPng } from 'html-to-image'
 
 import { SocialShareLinks } from '@/components/shared/SocialShareLinks'
@@ -60,7 +60,7 @@ function DatasetActions({ title, locked = false, onEdit }: { title: string; lock
           toast({ title: 'Download coming soon', description: 'Prototype — dataset downloads are not wired up.' })
         }
       >
-        {locked ? <Lock className="size-4" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
+        <Download className="size-4" aria-hidden="true" />
         Dataset
       </Button>
       {onEdit && (

@@ -12,7 +12,7 @@ export const PERSONAS: Persona[] = [
     name: 'John Doe',
     initials: 'JD',
     email: 'johndoe@gmail.com',
-    blurb: 'Personal workspace · Admin at CivicDataLab · Editor at WHO · Evaluator at UNICEF',
+    blurb: 'Personal workspace · Admin at CivicDataLab · Editor at WHO',
   },
   {
     id: 'anil',
