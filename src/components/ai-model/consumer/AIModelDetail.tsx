@@ -24,6 +24,7 @@ import {
 
 import { ViewTabPanel, ViewTabs } from '@/components/shared/ViewTabs'
 import { InfoField } from '@/components/shared/InfoField'
+import { ParakhEvaluateBanner } from '@/components/ai-model/consumer/ParakhEvaluateBanner'
 import { SocialShareLinks } from '@/components/shared/SocialShareLinks'
 import { Badge, badgeVariants } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -432,6 +433,7 @@ function AIModelDetail({ onBack, actions, ...props }: AIModelDetailProps & { onB
         <AIModelActions form={props.form}>{actions}</AIModelActions>
       </div>
       <AIModelHeader {...props} />
+      <ParakhEvaluateBanner />
       <ViewTabs items={VIEWS} value={view} onChange={setView} idPrefix="ai-model-detail" label="AI model views" />
       <ViewTabPanel id="overview" idPrefix="ai-model-detail" active={view === 'overview'}>
         <AIModelOverview {...props} />
