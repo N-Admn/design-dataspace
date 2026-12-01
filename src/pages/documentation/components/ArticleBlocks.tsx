@@ -22,6 +22,14 @@ function StepByStepWalkthrough({ steps }: { steps: WalkthroughStep[] }) {
             </p>
             <p className="type-body mt-1 text-text-subdued">{step.text}</p>
             {step.visual && <MediaFigure spec={step.visual} />}
+            {step.visuals && (
+              <div className="grid items-start gap-x-6 sm:grid-cols-2">
+                {step.visuals.map((v) => (
+                  <MediaFigure key={v.title} spec={v} compact />
+                ))}
+              </div>
+            )}
+            {step.blocks && <Blocks blocks={step.blocks} />}
           </div>
         </li>
       ))}
@@ -96,12 +104,22 @@ function BlockView({ block }: { block: Block }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {block.rows.map((row) => (
+              {block.rows.map((row, r) => (
                 <tr key={row.join('|')}>
                   {row.map((cell, i) =>
                     i === 0 ? (
                       <th key={cell} scope="row" className="px-4 py-2.5 align-top font-medium text-foreground">
-                        {cell}
+                        <span className="flex items-start gap-2">
+                          {block.marks?.[r] != null ? (
+                            <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">
+                              <span className="sr-only">Callout </span>
+                              {block.marks[r]}
+                            </span>
+                          ) : (
+                            block.marks && <span className="size-5 shrink-0" aria-hidden="true" />
+                          )}
+                          <span>{cell}</span>
+                        </span>
                       </th>
                     ) : (
                       <td key={cell} className="px-4 py-2.5 align-top text-text-default">

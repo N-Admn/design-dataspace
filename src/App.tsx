@@ -55,6 +55,7 @@ import { OrganisationEventsPage } from '@/pages/organisation/OrganisationEventsP
 import { OrganisationMembersPage } from '@/pages/organisation/OrganisationMembersPage'
 import { OrganisationProfilePage } from '@/pages/organisation/OrganisationProfilePage'
 import { DocsIndexRedirect, DocsLayout } from '@/pages/design-system/docs/DocsLayout'
+import { DocCapturePage } from '@/pages/doc-captures/DocCapturePage'
 import { DocumentationLayout } from '@/pages/documentation/DocumentationLayout'
 import { DatasetHeaderPlayground } from '@/pages/playground/DatasetHeaderPlayground'
 import { CollaborativeDetailPlayground } from '@/pages/playground/collaborative-detail/CollaborativeDetailPlayground'
@@ -202,6 +203,15 @@ function AppLayout() {
     return (
       <Routes>
         <Route path="/playground/community-profile" element={<CommunityProfilePlayground />} />
+      </Routes>
+    )
+  }
+
+  // Recreated platform screens for the documentation's screenshots, with no app chrome (see scripts/capture-doc-shots.mjs).
+  if (location.pathname.startsWith('/doc-captures/')) {
+    return (
+      <Routes>
+        <Route path="/doc-captures/:key" element={<DocCapturePage />} />
       </Routes>
     )
   }

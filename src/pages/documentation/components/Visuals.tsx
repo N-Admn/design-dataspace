@@ -56,7 +56,8 @@ function Placeholder({ spec }: { spec: MediaSpec }) {
 }
 
 /** A screenshot with numbered callouts; the numbers are explained in a list under it, so the meaning is never carried by position alone. */
-function Screenshot({ spec, onEnlarge }: { spec: MediaSpec; onEnlarge: () => void }) {
+/** `compact` is for a picture shown at half width beside another: smaller markers, so they do not cover the labels they point at. */
+function Screenshot({ spec, onEnlarge, compact }: { spec: MediaSpec; onEnlarge: () => void; compact?: boolean }) {
   return (
     <div className="relative">
       <img src={spec.src} alt={spec.alt} className="block w-full" style={{ aspectRatio: spec.aspect }} />
@@ -64,7 +65,10 @@ function Screenshot({ spec, onEnlarge }: { spec: MediaSpec; onEnlarge: () => voi
         <span
           key={c.n}
           aria-hidden="true"
-          className="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-background bg-accent text-xs font-bold text-accent-foreground shadow"
+          className={cn(
+            'absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-background bg-accent text-xs font-bold text-accent-foreground shadow',
+            compact ? 'size-5 border' : 'size-7 border-2',
+          )}
           style={{ left: `${c.x}%`, top: `${c.y}%` }}
         >
           {c.n}
@@ -82,15 +86,15 @@ function Screenshot({ spec, onEnlarge }: { spec: MediaSpec; onEnlarge: () => voi
   )
 }
 
-function MediaFigure({ spec }: { spec: MediaSpec }) {
+function MediaFigure({ spec, compact }: { spec: MediaSpec; compact?: boolean }) {
   const [open, setOpen] = React.useState(false)
   const hasAsset = Boolean(spec.src)
   return (
-    <figure className="my-6">
+    <figure className="my-6" style={spec.maxWidth ? { maxWidth: spec.maxWidth } : undefined}>
       <div className={FIGURE}>
-        {!hasAsset ? <Placeholder spec={spec} /> : spec.media === 'video' ? <Recording spec={spec} /> : <Screenshot spec={spec} onEnlarge={() => setOpen(true)} />}
+        {!hasAsset ? <Placeholder spec={spec} /> : spec.media === 'video' ? <Recording spec={spec} /> : <Screenshot spec={spec} compact={compact} onEnlarge={() => setOpen(true)} />}
       </div>
-      {hasAsset && spec.callouts && spec.callouts.length > 0 && (
+      {hasAsset && spec.callouts && spec.callouts.length > 0 && spec.calloutList !== false && (
         <ol className="mt-3 flex flex-col gap-1 text-sm text-text-subdued">
           {spec.callouts.map((c) => (
             <li key={c.n} className="flex gap-2">
@@ -102,7 +106,7 @@ function MediaFigure({ spec }: { spec: MediaSpec }) {
           ))}
         </ol>
       )}
-      <figcaption className="mt-2 text-sm text-text-subdued">{spec.caption ?? spec.title}</figcaption>
+      {spec.caption && <figcaption className="mt-2 text-sm text-text-subdued">{spec.caption}</figcaption>}
 
       {hasAsset && spec.media !== 'video' && (
         <Dialog open={open} onOpenChange={setOpen}>

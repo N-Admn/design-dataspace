@@ -1,3 +1,4 @@
+import { CONTENT_TYPES } from '@/pages/documentation/content/content-types'
 import { CONTRIBUTING } from '@/pages/documentation/content/contributing'
 import { GETTING_STARTED } from '@/pages/documentation/content/getting-started'
 import { PLATFORM_REFERENCE } from '@/pages/documentation/content/platform-reference'
@@ -7,7 +8,7 @@ export { DOC_GROUPS }
 export type { Article, DocGroupId }
 
 /** Every article, in sidebar order (which is also the previous / next order). */
-export const ARTICLES: Article[] = [...GETTING_STARTED, ...PLATFORM_REFERENCE, ...CONTRIBUTING]
+export const ARTICLES: Article[] = [...GETTING_STARTED, ...CONTENT_TYPES, ...PLATFORM_REFERENCE, ...CONTRIBUTING]
 
 export const DOCS_BASE = '/documentation'
 export const docPath = (slug?: string) => (slug ? `${DOCS_BASE}/${slug}` : DOCS_BASE)
@@ -19,11 +20,13 @@ export const groupLabel = (id: DocGroupId) => DOC_GROUPS.find((g) => g.id === id
 export const HOME_SUMMARY: Record<string, string> = {
   introduction: 'Understand what CivicDataSpace is, what you can discover, and how the platform brings civic data resources together.',
   'navigating-the-platform': 'Learn how to find content, explore resource pages, and access the platform’s main sections.',
-  datasets: 'Understand dataset records, resources, sources, publishers, and licences.',
-  'use-cases': 'Explore how data is connected to real-world problems and applications.',
+  datasets: 'What a dataset page contains, and how to add a dataset with its files and details.',
+  'use-cases': 'What a use case page contains, and how to build and publish a use case story.',
   'organisations-and-people': 'Understand organisation profiles, individual contributors, and content attribution.',
-  collaboratives: 'Explore initiatives that connect related resources, people, and organisations.',
-  'ai-models': 'Learn about model records, versions, and access methods.',
+  collaboratives: 'What a collaborative page contains, and how to set one up with its people and content.',
+  'ai-models': 'What an AI model page contains, and how to add a model with its versions and access methods.',
+  publications: 'What a publication page contains, and how to upload a publication’s files and details.',
+  events: 'How to find events, what an event page shows, and how to add one with its Luma embed.',
   charts: 'Understand how charts relate to datasets and resources.',
   'content-contribution': 'Learn how the platform’s contribution workflows are organised.',
   'publishing-lifecycle': 'Understand drafts, publication, editing published content, and content states.',
@@ -59,7 +62,7 @@ function plain(blocks: Block[]): string {
         case 'visual':
           return b.visual.kind === 'media' ? `${b.visual.title} ${b.visual.alt}` : `${b.visual.title} ${b.visual.caption ?? ''}`
         case 'walkthrough':
-          return b.steps.map((s) => `${s.title} ${s.text}`).join(' ')
+          return b.steps.map((s) => `${s.title} ${s.text} ${s.blocks ? plain(s.blocks) : ''}`).join(' ')
         case 'details':
           return `${b.summary} ${plain(b.blocks)}`
       }
