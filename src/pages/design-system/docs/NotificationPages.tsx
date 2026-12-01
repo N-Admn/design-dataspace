@@ -246,7 +246,7 @@ export function NotificationEmailsPage() {
         <ul className="list-disc space-y-1 pl-5 text-sm text-text-subdued">
           <li>Every notification is in-app. Email is disabled for all notification events.</li>
           <li>The only email is one welcome email when an account is first registered.</li>
-          <li>No email for invitations, membership, roles, access, Evaluator assignments, content activity, approvals, collaboratives or routine platform updates.</li>
+          <li>No email for invitations, membership, roles, access, content activity, approvals, collaboratives or routine platform updates.</li>
         </ul>
       </DocSection>
     </>

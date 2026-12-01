@@ -1,7 +1,7 @@
 import type { EventType } from '@/types/notifications'
 
 /** Email policy: every notification is in-app only. The one email the product sends is a single welcome email when an account is first
- *  registered. There is no email for invitations, membership, roles, access, Evaluator assignments, content activity, approvals,
+ *  registered. There is no email for invitations, membership, roles, access, content activity, approvals,
  *  collaboratives or routine platform updates, so no per-event email templates exist. Nothing here sends anything: the welcome email is a
  *  visual template for review. */
 

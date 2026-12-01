@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useToast } from '@/components/ui/toast'
 import { getResourceDescription, getResourceTitle } from '@/lib/file-validation'
 import { downloadFileMetadata } from '@/lib/file-metadata-export'
+import type { ChartColumn } from '@/lib/chart-data'
 import { PROMPT_FORMAT_OPTIONS, type DatasetFile } from '@/types/dataset'
 
 /** Formats the "Download metadata" export currently supports. A single entry
@@ -38,13 +39,15 @@ function DetailField({ label, value }: { label: string; value: ReactNode }) {
 
 interface ResourceDetailsSheetProps {
   file: DatasetFile | null
+  /** Column names of the file. Shown as the schema, for restricted files where the data itself is locked. */
+  columns?: ChartColumn[]
   onOpenChange: (open: boolean) => void
 }
 
 /** Read-only "File Details" side sheet for the consumer Dataset Details page —
  *  the same right-drawer pattern as the contributor `FileDetailsSheet`, without
  *  the editable Title/Description fields (nothing on this page is editable). */
-function ResourceDetailsSheet({ file, onOpenChange }: ResourceDetailsSheetProps) {
+function ResourceDetailsSheet({ file, columns, onOpenChange }: ResourceDetailsSheetProps) {
   const toast = useToast()
   const isPlatformImport = Boolean(file?.source && file.source !== 'File upload')
   const promptMeta = file?.promptFileMetadata
@@ -92,6 +95,21 @@ function ResourceDetailsSheet({ file, onOpenChange }: ResourceDetailsSheetProps)
                 </div>
 
                 <DetailField label="Original filename" value={file.name} />
+
+                {columns && columns.length > 0 && (
+                  <DetailField
+                    label="Column names"
+                    value={
+                      <div className="flex flex-wrap gap-2">
+                        {columns.map((column) => (
+                          <Badge key={column.name} variant="secondary">
+                            {column.label}
+                          </Badge>
+                        ))}
+                      </div>
+                    }
+                  />
+                )}
 
                 {promptMeta && (
                   <div className="border-t border-border-default pt-5">

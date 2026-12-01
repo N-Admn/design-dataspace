@@ -77,7 +77,7 @@ export const PLAYGROUNDS: PlaygroundEntry[] = [
     id: 'notification-cards',
     name: 'Notification Cards',
     description:
-      'Every kind of notification card in one place: access requests, collaborative submissions, organisation, evaluator, content and collaborative updates, shown as the page card and the bell card.',
+      'Every kind of notification card in one place: access requests, collaborative submissions, organisation, content and collaborative updates, shown as the page card and the bell card.',
     category: 'notifications',
     status: 'in-progress',
     icon: Bell,

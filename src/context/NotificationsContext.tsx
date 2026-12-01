@@ -41,8 +41,11 @@ import { buildSeed } from '@/lib/notification-seed'
 const STATE_KEY = 'civicdataspace:notifications:v2'
 
 /** An inbox saved in this browser before John's organisation notices existed is given them once, with nothing else changed. */
-function withRoleNotices(saved: NotificationState): NotificationState {
+function withRoleNotices(savedState: NotificationState): NotificationState {
   const now = Date.now()
+  // Evaluator notices are no longer part of the flow: drop any an older saved inbox still holds.
+  const gone = (e: { id: string; type: string }) => e.type.startsWith('update.evaluation-') || ['evt-role-cdl-2', 'evt-role-cdl-3'].includes(e.id)
+  const saved = { ...savedState, events: savedState.events.filter((e) => !gone(e)) }
   const missing = buildSeed(now).events.filter((e) => e.id.startsWith('evt-role-') && !saved.events.some((s) => s.id === e.id))
   if (missing.length === 0) return saved
   const read = missing.filter((e) => now - e.at > 24 * 3600 * 1000).map((e) => e.id)
@@ -263,7 +266,7 @@ function NotificationsProvider({ children }: { children: React.ReactNode }) {
     })
   }
 
-  // Platform events (content published or removed, membership, roles, evaluator access, a new account) arrive from the stores; the policy
+  // Platform events (content published or removed, membership, roles, a new account) arrive from the stores; the policy
   // decides who is eligible and each notice is written once.
   React.useEffect(
     () =>

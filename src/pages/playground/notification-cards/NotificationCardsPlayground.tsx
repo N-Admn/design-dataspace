@@ -113,7 +113,6 @@ function buildGroups(now: number): Group[] {
 
   const CDL = 'CivicDataLab · Admin'
   const WHO = 'World Health Organization · Editor'
-  const UNICEF = 'UNICEF · Evaluator'
   const OWNERS = 'The dataset’s owner and the owning organisation’s Admins and Editors'
 
   return [
@@ -152,7 +151,7 @@ function buildGroups(now: number): Group[] {
       description: 'System notices. Only the affected person and the responsible Admins are told; never every member of the organisation.',
       samples: [
         update('update.invitation-received', 'Invitation to join an organisation', 'The invited person', 'Invitation · World Health Organization', 'Anil Rao invited you to join World Health Organization as an Editor.', 'Personal', '/organisations/org-workspace-2'),
-        update('update.invitation-accepted', 'Invitation accepted', 'The organisation’s Admins', 'Member joined · CivicDataLab', 'Sana Khan accepted the invitation and joined CivicDataLab as an Evaluator.', CDL, '/organisations/org-workspace-1/members'),
+        update('update.invitation-accepted', 'Invitation accepted', 'The organisation’s Admins', 'Member joined · CivicDataLab', 'Sana Khan accepted the invitation and joined CivicDataLab as an Editor.', CDL, '/organisations/org-workspace-1/members'),
         update('update.invitation-declined', 'Invitation declined', 'The organisation’s Admins', 'Invitation declined · CivicDataLab', 'Meera Das declined the invitation to join CivicDataLab.', CDL, '/organisations/org-workspace-1/members'),
         update('update.invitation-claimed', 'Invitation link claimed', 'The organisation’s Admins', 'Invitation link claimed · CivicDataLab', 'Dev Malhotra claimed the invitation link and is waiting for you to confirm the role.', CDL, '/organisations/org-workspace-1/members'),
         update('update.member-added', 'Member added', 'The new member and the other Admins', 'Added to CivicDataLab', 'Anil Rao added you to CivicDataLab as an Editor.', 'CivicDataLab · Editor', '/organisations/org-workspace-1'),
@@ -161,20 +160,11 @@ function buildGroups(now: number): Group[] {
       ],
     },
     {
-      id: 'evaluation',
-      title: 'Evaluator assignments',
-      description: 'Evaluators hear about the records they were assigned, and only those. Admins hear when an assignment is made or withdrawn.',
-      samples: [
-        update('update.evaluation-assigned', 'New assignment', 'The Evaluator, and the other Admins', 'New evaluation assignment · UNICEF', 'An admin assigned 2 published records to you: State-wise Education Infrastructure and Open Data Licensing 101.', UNICEF, '/organisations/org-workspace-5/datasets'),
-        update('update.evaluation-revoked', 'Assignment ended', 'The Evaluator (no link), and the Admins when an admin withdrew it', 'Evaluation access ended · UNICEF', 'A record assigned to you was unpublished, so its assignment ended. If it is published again, ask an Admin to assign it.', UNICEF),
-      ],
-    },
-    {
       id: 'content',
       title: 'Content lifecycle',
-      description: 'Published, updated, unpublished or deleted content in an organisation. Drafts and minor saves send nothing. Evaluators are told only about content assigned to them.',
+      description: 'Published, updated, unpublished or deleted content in an organisation. Drafts and minor saves send nothing.',
       samples: [
-        update('update.content-published', 'Published or updated', 'The owning organisation’s Admins and Editors; an assigned Evaluator for updates', 'Urban Water Supply and Coverage Indicators · World Health Organization', 'Sasha Iyer published this dataset. It is now live on CivicDataSpace.', WHO, '/explore/datasets/ds-5'),
+        update('update.content-published', 'Published or updated', 'The owning organisation’s Admins and Editors', 'Urban Water Supply and Coverage Indicators · World Health Organization', 'Sasha Iyer published this dataset. It is now live on CivicDataSpace.', WHO, '/explore/datasets/ds-5'),
         update('update.content-unpublished', 'Unpublished', 'The owning organisation’s Admins and Editors', 'Flood Risk Forecaster · CivicDataLab', 'Anil Rao unpublished this AI model. It is no longer visible to the public.', CDL, '/organisations/org-workspace-1/ai-models'),
         update('update.content-deleted', 'Deleted', 'The owning organisation’s Admins and Editors', 'Open Data Licensing 101 · CivicDataLab', 'Rahul Verma deleted this publication.', CDL),
       ],
