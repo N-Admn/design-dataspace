@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useToast } from '@/components/ui/toast'
+import { cn } from '@/lib/utils'
 import { getResourceDescription, getResourceTitle } from '@/lib/file-validation'
 import { downloadFileMetadata } from '@/lib/file-metadata-export'
 import type { ChartColumn } from '@/lib/chart-data'
@@ -19,6 +20,49 @@ const METADATA_FORMATS: { value: 'json'; label: string }[] = [{ value: 'json', l
 
 function optionLabel(options: { value: string; label: string }[], value: string): string {
   return options.find((o) => o.value === value)?.label ?? value
+}
+
+const COLUMN_TYPE_LABEL: Record<ChartColumn['type'], string> = { numeric: 'Number', categorical: 'String', date: 'Date', geo: 'Geography' }
+
+/** Rows shown before "Show all columns". */
+const COLLAPSED_COLUMNS = 8
+
+/** The file's schema as a compact two-column list: the column name first, its type beside it in muted text. A long schema shows the first
+ *  few rows, then scrolls inside a fixed height once expanded, so the sheet never becomes a data-management table. The type is the
+ *  dataset's own column type; the prototype records only number, string, date and geography. */
+function ColumnSchema({ columns }: { columns: ChartColumn[] }) {
+  const [expanded, setExpanded] = React.useState(false)
+  const collapsible = columns.length > COLLAPSED_COLUMNS
+  const shown = collapsible && !expanded ? columns.slice(0, COLLAPSED_COLUMNS) : columns
+  return (
+    <div>
+      <p className="type-eyebrow text-text-subdued">Column schema</p>
+      <div className="mt-2 overflow-hidden rounded-lg border border-border-default">
+        <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-border-default bg-surface-subdued px-4 py-2 text-xs font-medium text-text-subdued">
+          <span>Column</span>
+          <span>Type</span>
+        </div>
+        <ul className={cn('divide-y divide-border-default', expanded && 'max-h-80 overflow-y-auto')} aria-label="Columns in this file">
+          {shown.map((column) => (
+            <li key={column.name} className="grid grid-cols-[1fr_auto] gap-4 px-4 py-2 text-sm">
+              <span className="min-w-0 break-words text-text-default">{column.label}</span>
+              <span className="text-text-subdued">{COLUMN_TYPE_LABEL[column.type]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {collapsible && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-2 rounded-sm text-sm font-medium text-text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-border-focus"
+        >
+          {expanded ? 'Show fewer columns' : `Show all ${columns.length} columns`}
+        </button>
+      )}
+    </div>
+  )
 }
 
 /** A single resource-level value. Falls back to "Unable to determine" rather than
@@ -96,20 +140,7 @@ function ResourceDetailsSheet({ file, columns, onOpenChange }: ResourceDetailsSh
 
                 <DetailField label="Original filename" value={file.name} />
 
-                {columns && columns.length > 0 && (
-                  <DetailField
-                    label="Column names"
-                    value={
-                      <div className="flex flex-wrap gap-2">
-                        {columns.map((column) => (
-                          <Badge key={column.name} variant="secondary">
-                            {column.label}
-                          </Badge>
-                        ))}
-                      </div>
-                    }
-                  />
-                )}
+                {columns && columns.length > 0 && <ColumnSchema columns={columns} />}
 
                 {promptMeta && (
                   <div className="border-t border-border-default pt-5">
@@ -147,51 +178,43 @@ function ResourceDetailsSheet({ file, columns, onOpenChange }: ResourceDetailsSh
                     </div>
                   </div>
                 )}
-
-                {/* Downloads the metadata shown above, not the file itself — a
-                    separate, always-available action distinct from the file-level
-                    Download button in the main preview header (which downloads the
-                    file's actual content and isn't backed by real storage yet). */}
-                <div className="border-t border-border-default pt-5">
-                  <p className="type-eyebrow text-text-subdued">Download metadata</p>
-                  <p className="mt-1 text-sm text-text-subdued">Downloads this file's metadata, not the file itself.</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <Popover open={formatOpen} onOpenChange={setFormatOpen}>
-                      <PopoverTrigger asChild>
-                        <Button type="button" variant="outline" size="sm" aria-label={`Metadata format: ${format.toUpperCase()}`}>
-                          {format.toUpperCase()}
-                          <ChevronDown className="size-3.5" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent align="start" className="w-32 p-1">
-                        <div className="flex flex-col">
-                          {METADATA_FORMATS.map((option) => (
-                            <button
-                              key={option.value}
-                              type="button"
-                              aria-pressed={format === option.value}
-                              onClick={() => {
-                                setFormat(option.value)
-                                setFormatOpen(false)
-                              }}
-                              className="rounded-sm px-2.5 py-1.5 text-left text-sm text-text-default hover:bg-surface-subdued"
-                            >
-                              {option.label}
-                            </button>
-                          ))}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                    <Button type="button" size="sm" onClick={handleDownloadMetadata}>
-                      <Download className="size-4" />
-                      Download
-                    </Button>
-                  </div>
-                </div>
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center justify-end border-t border-border px-6 py-4">
+            {/* The metadata download sits in the footer with Close, always in reach: it saves this file's metadata, not the file itself. */}
+            <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border px-6 py-4">
+              <div className="flex items-center gap-2" role="group" aria-label="Download this file's metadata, not the file itself">
+                <Popover open={formatOpen} onOpenChange={setFormatOpen}>
+                  <PopoverTrigger asChild>
+                    <Button type="button" variant="outline" size="sm" aria-label={`Metadata format: ${format.toUpperCase()}`}>
+                      {format.toUpperCase()}
+                      <ChevronDown className="size-3.5" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent align="start" className="w-32 p-1">
+                    <div className="flex flex-col">
+                      {METADATA_FORMATS.map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          aria-pressed={format === option.value}
+                          onClick={() => {
+                            setFormat(option.value)
+                            setFormatOpen(false)
+                          }}
+                          className="rounded-sm px-2.5 py-1.5 text-left text-sm text-text-default hover:bg-surface-subdued"
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  </PopoverContent>
+                </Popover>
+                <Button type="button" size="sm" onClick={handleDownloadMetadata}>
+                  <Download className="size-4" />
+                  Download metadata
+                </Button>
+              </div>
               <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
                 Close
               </Button>
