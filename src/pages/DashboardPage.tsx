@@ -3,8 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
-import { NotificationRow } from '@/components/notifications/NotificationRow'
-import { useNow } from '@/hooks/use-now'
+import { NotificationSummaryCard } from '@/components/notifications/NotificationSummaryCard'
 import type { NotificationItem } from '@/types/notifications'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { CircleArrow } from '@/components/shared/CircleArrow'
@@ -29,7 +28,6 @@ function DashboardPage() {
   const navigate = useNavigate()
   const toast = useToast()
   const { items, unreadCount, markItemRead } = useNotifications()
-  const now = useNow()
   // The same order as the bell: what is waiting for this person's decision first, then the newest of the rest.
   const recent = [...items.filter((i) => i.needsAction), ...items.filter((i) => !i.needsAction)].slice(0, RECENT_COUNT)
   const openItem = (item: NotificationItem) => {
@@ -114,9 +112,9 @@ function DashboardPage() {
             {recent.length === 0 ? (
               <p className="text-sm text-muted-foreground">Access requests, submissions and updates will show up here.</p>
             ) : (
-              <ul className="flex flex-1 flex-col gap-3 [&>li]:border-0 [&>li]:bg-action-primary-default/5 lg:min-h-0 lg:[&>li]:flex lg:[&>li]:min-h-0 lg:[&>li]:flex-1 lg:[&>li]:flex-col lg:[&>li]:justify-center" aria-label="Recent notifications">
+              <ul className="flex flex-1 flex-col gap-3" aria-label="Recent notifications">
                 {recent.map((item) => (
-                  <NotificationRow key={item.id} item={item} now={now} density="compact" onOpen={openItem} />
+                  <NotificationSummaryCard key={item.id} item={item} onOpen={openItem} />
                 ))}
               </ul>
             )}

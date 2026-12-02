@@ -382,6 +382,15 @@ export const MOCK_PUBLICATION_RECORDS: PublicationRecord[] = [
   },
   published('publication-sample-policy-brief', '18/09/2026 10:00:00', policyBriefForm),
   published('publication-sample-toolkit', '11/05/2026 14:20:00', toolkitForm),
+  // A personal draft (no organisation) so My Workspace has something to continue.
+  {
+    id: 'publication-draft-personal-1',
+    status: 'draft',
+    updatedAt: '30/11/2026 09:10:00',
+    form: { ...publication2Form, metadata: { ...publication2Form.metadata, name: 'Field Notes: Community Water Audits' } },
+    publishedForm: null,
+    createdBy: 'John Doe',
+  },
   published('publication-sample-case-study', '20/03/2026 12:00:00', caseStudyForm),
   published('publication-sample-field-note', '04/06/2026 09:15:00', fieldNoteForm),
 ]

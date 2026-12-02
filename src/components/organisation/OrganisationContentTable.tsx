@@ -125,7 +125,8 @@ function OrganisationContentTable<T extends OrganisationContentItem>({
         if (onUnpublish && item.status === 'published') {
           actions.push({ key: 'unpublish', icon: Archive, label: () => `Unpublish ${item.title || 'item'}`, onClick: () => onUnpublish(item), destructive: true })
         }
-        if (onDelete) {
+        // Only a draft can be deleted: a published item is unpublished first, which turns it back into a draft.
+        if (onDelete && item.status === 'draft') {
           actions.push({
             key: 'delete',
             icon: Trash2,

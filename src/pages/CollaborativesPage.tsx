@@ -55,7 +55,6 @@ function CollaborativesPage() {
       onEditCollaborative={(id) => openCollaborative(id, 1)}
       onDeleteCollaborative={handleDeleteCollaborative}
       onUnpublishCollaborative={handleUnpublishCollaborative}
-      onManageItems={(id) => navigate(`/dashboard/collaboratives/${id}/items`)}
     />
   )
 }

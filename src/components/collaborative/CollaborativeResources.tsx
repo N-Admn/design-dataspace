@@ -1,10 +1,12 @@
 import * as React from 'react'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, X } from 'lucide-react'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/components/ui/toast'
+import { useConfirm } from '@/components/ui/confirm-dialog'
 import { useAppData } from '@/context/AppDataContext'
+import { useNotifications } from '@/context/NotificationsContext'
 import { AddResourceDrawer, type AddResourceChoice } from '@/components/event/AddResourceDrawer'
 import { DatasetCreationWizard } from '@/components/event/DatasetCreationWizard'
 import { PublicationForm } from '@/components/event/PublicationForm'
@@ -37,11 +39,18 @@ const GROUP_LABEL: Record<ConnectableKind, string> = { publication: 'Publication
 interface CollaborativeResourcesProps {
   connections: CollaborativeConnections
   onChange: (connections: CollaborativeConnections) => void
+  /** The saved collaborative, when there is one. Items added from its public page (by the owner, a partner or an approved submission) are listed too. */
+  collaborativeId?: string | null
 }
 
-function CollaborativeResources({ connections, onChange }: CollaborativeResourcesProps) {
+/** A connected row; `collabItemId` marks one added from the public page rather than connected in this form. */
+type ResourceRow = CollaborativeConnectedItem & { collabItemId?: string }
+
+function CollaborativeResources({ connections, onChange, collaborativeId }: CollaborativeResourcesProps) {
   const { datasets, useCases, collaboratives, events, aiModels, organisationWorkspaces, charts, publications } = useAppData()
   const toast = useToast()
+  const confirm = useConfirm()
+  const { state, persona, itemName, removeItem } = useNotifications()
   const [addDrawerOpen, setAddDrawerOpen] = React.useState(false)
   const [datasetWizardOpen, setDatasetWizardOpen] = React.useState(false)
   const [publicationFormOpen, setPublicationFormOpen] = React.useState(false)
@@ -111,6 +120,25 @@ function CollaborativeResources({ connections, onChange }: CollaborativeResource
       description: selected.length === 1 ? `"${selected[0].title}" connected to this Collaborative.` : `${selected.length} resources connected to this Collaborative.`,
       variant: 'success',
     })
+  }
+
+  // Asks first, as removing is not undone from here. Items added from the public page leave through the collaborative's store; the
+  // ones connected in this form leave the form.
+  const requestRemove = async (kind: ConnectableKind, row: ResourceRow) => {
+    const ok = await confirm({
+      title: 'Remove from this collaborative?',
+      description: `“${row.title}” will be removed from this collaborative. It stays with its owner and can be added again.`,
+      confirmLabel: 'Remove',
+      variant: 'destructive',
+    })
+    if (!ok) return
+    if (row.collabItemId) {
+      const result = removeItem(persona.id, row.collabItemId)
+      if (result.ok) toast({ title: 'Removed from this collaborative', description: row.title })
+      else toast({ title: 'You can’t remove that', description: 'Only the owner’s Admins and Editors, or the person who added it, can remove it.', variant: 'error' })
+      return
+    }
+    remove(kind, row.id)
   }
 
   const remove = (kind: ConnectableKind, id: string) => {
@@ -183,11 +211,19 @@ function CollaborativeResources({ connections, onChange }: CollaborativeResource
     }
   }
 
-  const groups: { kind: ConnectableKind; rows: CollaborativeConnectedItem[] }[] = [
+  // Datasets and use cases added from the public page sit with the ones connected here, so every item is listed in one place.
+  const fromPublicPage = (kind: 'dataset' | 'use-case', connected: CollaborativeConnectedItem[]): ResourceRow[] => {
+    if (!collaborativeId) return []
+    return state.collabItems
+      .filter((i) => i.collaborativeId === collaborativeId && i.itemKind === kind && !connected.some((c) => c.id === i.itemId))
+      .sort((a, b) => b.at - a.at)
+      .map((i) => ({ id: i.itemId, title: itemName(kind, i.itemId), collabItemId: i.id }))
+  }
+  const groups: { kind: ConnectableKind; rows: ResourceRow[] }[] = [
     { kind: 'publication', rows: connections.publications ?? [] },
     { kind: 'event', rows: connections.events ?? [] },
-    { kind: 'dataset', rows: connections.datasets },
-    { kind: 'use-case', rows: connections.useCases },
+    { kind: 'dataset', rows: [...connections.datasets, ...fromPublicPage('dataset', connections.datasets)] },
+    { kind: 'use-case', rows: [...connections.useCases, ...fromPublicPage('use-case', connections.useCases)] },
   ]
   const nonEmpty = groups.filter((g) => g.rows.length > 0)
 
@@ -246,10 +282,10 @@ function CollaborativeResources({ connections, onChange }: CollaborativeResource
                         variant="ghost"
                         size="icon"
                         aria-label={`Remove ${row.title}`}
-                        onClick={() => remove(group.kind, row.id)}
+                        onClick={() => void requestRemove(group.kind, row)}
                         className="shrink-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                       >
-                        <Trash2 className="size-4" />
+                        <X className="size-4" />
                       </Button>
                     </div>
                   ))}

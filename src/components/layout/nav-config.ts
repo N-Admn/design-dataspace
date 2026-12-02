@@ -2,6 +2,7 @@ import {
   CalendarDays,
   Database,
   FileStack,
+  Bookmark,
   FolderKanban,
   Handshake,
   HelpCircle,
@@ -49,6 +50,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard', exactMatch: true },
       { key: 'my-contributions', label: 'My Contributions', icon: Handshake, path: '/dashboard/contributions' },
+      { key: 'my-following', label: 'My Following', icon: Bookmark, path: '/dashboard/following' },
     ],
   },
   {

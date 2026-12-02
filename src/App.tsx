@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { TopNav } from '@/components/layout/TopNav'
 import { BreadcrumbBar } from '@/components/layout/BreadcrumbBar'
@@ -18,7 +18,7 @@ import { NotificationsProvider } from '@/context/NotificationsContext'
 import { RequestActionsProvider } from '@/components/notifications/RequestActions'
 import { NotificationsPage } from '@/pages/NotificationsPage'
 import { MyContributionsPage } from '@/pages/MyContributionsPage'
-import { CollaborativeItemsPage } from '@/pages/CollaborativeItemsPage'
+import { MyFollowingPage } from '@/pages/MyFollowingPage'
 import { PersonalDashboardPage } from '@/pages/PersonalDashboardPage'
 import { AuthProvider, SIGN_IN_PATH, isProviderPath, useAuth } from '@/context/AuthContext'
 import { cn } from '@/lib/utils'
@@ -88,14 +88,6 @@ import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
  *  element's vertical padding) and publish it as `--layout-chrome-offset`, so
  *  workspace/table heights stay correct when the chrome grows at narrow widths
  *  or under text-resize. Falls back to the 188px static value in index.css. */
-/** `/dashboard/following?tab=…` (the old Following & Access page) opens the matching card on the dashboard. */
-function FollowingRedirect() {
-  const [params] = useSearchParams()
-  const tab = params.get('tab')
-  const panel = tab === 'contributions' || tab === 'managing' || tab === 'access' ? tab : 'following'
-  return <Navigate to={`/dashboard?panel=${panel}`} replace />
-}
-
 /** `/dashboard/notifications[?…]` (notifications inside the workspace) opens the standalone page with the same query. */
 function NotificationsRedirect() {
   const { search } = useLocation()
@@ -278,7 +270,6 @@ function AppLayout() {
               <Route path="/dashboard/use-cases/:id/preview" element={<UseCasePreviewPage />} />
               <Route path="/dashboard/collaboratives" element={<CollaborativesPage />} />
               <Route path="/dashboard/collaboratives/new" element={<CollaborativeCreationPage />} />
-              <Route path="/dashboard/collaboratives/:id/items" element={<CollaborativeItemsPage />} />
               <Route path="/dashboard/collaboratives/:id/preview" element={<CollaborativePreviewPage />} />
               <Route path="/dashboard/ai-models" element={<AIModelsPage />} />
               <Route path="/dashboard/ai-models/new" element={<AIModelCreationPage />} />
@@ -291,8 +282,8 @@ function AppLayout() {
             </Route>
             <Route path="/dashboard" element={<PersonalDashboardPage />} />
             <Route path="/dashboard/contributions" element={<MyContributionsPage />} />
-            {/* Following & Access now lives on the dashboard; old links and tabs still arrive. */}
-            <Route path="/dashboard/following" element={<FollowingRedirect />} />
+            {/* My Following, in the side navigation under My Contributions. */}
+            <Route path="/dashboard/following" element={<MyFollowingPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             {/* Notifications used to sit inside the personal workspace; old links and bookmarks still arrive. */}
             <Route path="/dashboard/notifications" element={<NotificationsRedirect />} />

@@ -159,5 +159,14 @@ export const MOCK_USE_CASE_RECORDS: UseCaseRecord[] = [
     organisationId: 'org-workspace-1',
     createdBy: 'Rahul Mehta',
   },
+  // A personal draft (no organisation) so My Workspace has something to continue.
+  {
+    id: 'usecase-draft-personal-1',
+    status: 'draft',
+    updatedAt: '28/11/2026 10:20:00',
+    form: { ...useCase2Form, metadata: { ...useCase2Form.metadata, title: 'Neighbourhood Air Quality Citizen Reports' } },
+    publishedForm: null,
+    createdBy: 'John Doe',
+  },
   ...EXTRA_USE_CASES,
 ]

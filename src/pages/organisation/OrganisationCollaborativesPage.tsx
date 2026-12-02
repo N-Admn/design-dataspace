@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { ListChecks } from 'lucide-react'
 
 import { useOrganisation } from '@/hooks/use-organisation'
 import { useAppData } from '@/context/AppDataContext'
@@ -71,11 +70,6 @@ function OrganisationCollaborativesPage() {
       onOpen={(item) => open(item.id)}
       onDelete={permissions.canDeleteOrganisationContent ? handleDelete : undefined}
       onUnpublish={permissions.canUnpublishOrganisationContent ? handleUnpublish : undefined}
-      extraActions={(item) =>
-        item.status === 'published'
-          ? [{ key: 'items', icon: ListChecks, label: () => `Manage items: ${item.title || 'collaborative'}`, onClick: () => navigate(`/dashboard/collaboratives/${item.id}/items`) }]
-          : []
-      }
       emptyTitle="No organisation collaboratives yet"
       emptyDescription="Collaboratives created by this organisation's members will show up here."
       searchPlaceholder="Search collaboratives..."

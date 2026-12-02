@@ -474,4 +474,13 @@ export const MOCK_COLLABORATIVE_RECORDS: CollaborativeRecord[] = [
     organisationId: 'org-workspace-1',
     createdBy: 'John Doe',
   },
+  // A personal draft (no organisation) so My Workspace has something to continue.
+  {
+    id: 'collaborative-draft-personal-1',
+    status: 'draft',
+    updatedAt: '29/11/2026 15:45:00',
+    form: { ...collaborative2Form, metadata: { ...collaborative2Form.metadata, name: 'Coastal Resilience Data Partnership', slug: 'coastal-resilience-data-partnership' } },
+    publishedForm: null,
+    createdBy: 'John Doe',
+  },
 ]
