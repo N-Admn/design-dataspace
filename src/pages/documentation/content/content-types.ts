@@ -31,7 +31,7 @@ export const CONTENT_TYPES: Article[] = [
     intro:
       'A dataset is a set of data files together with the information that explains them: what the data is about, where it comes from, who published it and how it may be used.',
     aliases: ['data', 'files', 'csv', 'licence', 'license', 'source', 'publisher', 'metadata', 'prompt dataset', 'download', 'resources', 'add dataset'],
-    related: ['use-cases', 'collaboratives', 'charts'],
+    related: ['use-cases', 'collaboratives'],
     sections: [
       {
         id: 'what-a-dataset-is',
@@ -178,7 +178,7 @@ export const CONTENT_TYPES: Article[] = [
     group: 'platform-reference',
     intro: 'A use case tells the story of how data was used to understand or solve a real problem: what was done, with which datasets, and by whom.',
     aliases: ['story', 'case study', 'dashboard', 'sdg', 'partners', 'supporters', 'contributors', 'add use case'],
-    related: ['datasets', 'collaboratives', 'charts'],
+    related: ['datasets', 'collaboratives'],
     sections: [
       {
         id: 'the-use-case-page',
@@ -567,65 +567,4 @@ export const CONTENT_TYPES: Article[] = [
     ],
   },
 
-  /* --------------------------------------------------------------------------------------------------------------------------- events */
-  {
-    slug: 'events',
-    title: 'Events',
-    group: 'platform-reference',
-    intro: 'Events are talks, meetups and workshops from the CivicDataSpace community. Their details and registration come from Luma.',
-    aliases: ['meetup', 'workshop', 'talk', 'luma', 'registration', 'add event'],
-    related: ['collaboratives'],
-    sections: [
-      {
-        id: 'finding-events',
-        title: 'Finding events',
-        blocks: [
-          {
-            type: 'p',
-            text: 'The Events page lists upcoming and past events. Filter by when, location and host (an organisation or an individual), search by name, and sort by start date, name or most recently updated.',
-          },
-        ],
-      },
-      {
-        id: 'the-event-page',
-        title: 'The event page',
-        blocks: [
-          { type: 'visual', visual: shot('event-page', 'An event page: the name, dates and place, and the event’s Luma page with its description and Register button.') },
-          { type: 'p', text: 'An event’s page shows its name, dates and place, then its Luma page: the description and registration, kept up to date by Luma.' },
-        ],
-      },
-      {
-        id: 'adding-an-event',
-        title: 'Adding an event',
-        blocks: [
-          {
-            type: 'walkthrough',
-            steps: [
-              { title: 'Create it on Luma', text: 'Set the event up on Luma first, and copy its embed code.' },
-              {
-                title: 'Add the details',
-                text: 'Go to Events in your dashboard and choose Create Event. Enter its name, place and dates, and paste the Luma embed.',
-                visual: { ...shot('event-details', 'The Details step: name, location, start and end dates, and the Luma embed iframe.'), calloutList: false },
-                blocks: [
-                  {
-                    type: 'table',
-                    headers: FIELD_HEADERS,
-                    marks: [1, 2, 3, 4, 5],
-                    rows: [
-                      ['Name', 'Yes', 'The event’s name.'],
-                      ['Location', 'Yes', 'Where it takes place.'],
-                      ['Start date', 'Yes', 'When it starts.'],
-                      ['End date', 'Yes', 'When it ends: on or after the start date.'],
-                      ['Embed iframe', 'Yes', 'The embed iframe from Luma, or an https://lu.ma/embed/ URL. How to get the embed links to the steps.'],
-                    ],
-                  },
-                ],
-              },
-              { title: 'Review & Publish', text: 'The last step shows whether the event is ready to publish, and its public link.' },
-            ],
-          },
-        ],
-      },
-    ],
-  },
 ]

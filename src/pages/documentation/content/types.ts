@@ -2,12 +2,11 @@
  *  component. Every visual is described here (what it shows, what to capture), so a placeholder can be replaced by a real asset by
  *  setting `src` and nothing else. */
 
-export type DocGroupId = 'getting-started' | 'platform-reference' | 'contributing'
+export type DocGroupId = 'getting-started' | 'platform-reference'
 
 export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
   { id: 'getting-started', label: 'Getting started' },
-  { id: 'platform-reference', label: 'Platform reference' },
-  { id: 'contributing', label: 'Contributing & managing' },
+  { id: 'platform-reference', label: 'Guides' },
 ]
 
 /** A numbered marker on a screenshot, positioned in percent of the image. */

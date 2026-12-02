@@ -1,4 +1,3 @@
-import { shot } from '@/pages/documentation/content/shots'
 import { PLATFORM_SHOTS, type PlatformShotKey } from '@/pages/documentation/content/platform-screenshots'
 import type { Article, MediaSpec } from '@/pages/documentation/content/types'
 
@@ -15,7 +14,7 @@ export const PLATFORM_REFERENCE: Article[] = [
     group: 'platform-reference',
     intro: 'Keep your own profile up to date and, if you work for an organisation, its profile and its members.',
     aliases: ['profile', 'organisation', 'organization', 'members', 'admin', 'roles', 'add member', 'bio', 'logo', 'publishers', 'account'],
-    related: ['navigating-the-platform', 'dashboard-and-organisations'],
+    related: ['navigating-the-platform'],
     sections: [
       {
         id: 'choose-a-workspace',
@@ -84,98 +83,6 @@ export const PLATFORM_REFERENCE: Article[] = [
               'The pencil changes a member’s details, and the bin removes them from the organisation.',
               'Search, Filter and Columns help in a long list.',
             ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'charts',
-    title: 'Charts',
-    group: 'platform-reference',
-    intro:
-      'Charts provide visual representations of data associated with a dataset. They help users interpret information and understand patterns without relying exclusively on tabular data.',
-    aliases: ['visualisation', 'visualization', 'bar', 'line', 'pie', 'map', 'big number', 'upload image', 'live preview'],
-    related: ['datasets', 'content-contribution', 'publishing-lifecycle'],
-    sections: [
-      {
-        id: 'dataset-resource-chart',
-        title: 'Dataset, resource, and chart relationship',
-        blocks: [
-          {
-            type: 'visual',
-            visual: {
-              kind: 'diagram',
-              title: 'Dataset, resource and chart',
-              layout: 'flow',
-              nodes: [
-                { label: 'Dataset', caption: 'The record the chart belongs to', next: 'has' },
-                { label: 'Resource', caption: 'The file the chart is built from', next: 'used by' },
-                { label: 'Chart', caption: 'The visual representation' },
-              ],
-            },
-          },
-          {
-            type: 'defs',
-            items: [
-              { term: 'Dataset', desc: 'The record to which the chart belongs.' },
-              { term: 'Resource', desc: 'The specific file or data resource used to create the chart.' },
-              { term: 'Chart', desc: 'The visual representation configured from that resource, or uploaded as an existing image.' },
-            ],
-          },
-          { type: 'p', text: 'A chart is associated with one dataset. A dataset can contain multiple resources and multiple charts.' },
-        ],
-      },
-      {
-        id: 'where-charts-appear',
-        title: 'Where charts appear',
-        blocks: [
-          { type: 'p', text: 'A published chart is shown on its dataset’s Visualisations view, with its title and the file it was built from. It is also counted in the dataset’s summary (“powers 1 visualisation”) and can be added to a use case’s story.' },
-          { type: 'visual', visual: shot('dataset-visualisations', { alt: 'A dataset’s Visualisations view showing a published line chart.' }) },
-        ],
-      },
-      {
-        id: 'chart-types',
-        title: 'Supported chart types',
-        blocks: [
-          {
-            type: 'table',
-            headers: ['Type', 'Use it to'],
-            rows: [
-              ['Bar', 'Compare values across categories.'],
-              ['Line', 'Show change or trends over time.'],
-              ['Pie', 'Show parts of a meaningful whole.'],
-              ['Map', 'Show values by geography.'],
-              ['Big Number', 'Highlight one key value.'],
-              ['Upload Image', 'Add an externally created visualisation.'],
-            ],
-          },
-        ],
-      },
-      {
-        id: 'creating-charts',
-        title: 'Creating charts',
-        blocks: [
-          { type: 'p', text: 'There are two approaches: build a chart from a dataset’s data, or upload an existing chart as an image.' },
-          { type: 'visual', visual: shot('chart-build', { alt: 'The first step of building a chart, with the Data section listing the datasets you can choose from.' }) },
-          {
-            type: 'walkthrough',
-            steps: [
-              { title: 'Choose the data', text: 'In the Data section, pick one of your published datasets, then one of its files. Only tabular files can be charted.' },
-              { title: 'Choose a chart type', text: 'In Chart Type, pick Bar, Line, Pie, Map or Big Number, or Upload Image to add an existing chart.' },
-              { title: 'Configure it', text: 'In Configure, choose the fields to show. A Live Preview updates as you configure the chart.' },
-              { title: 'Review and publish', text: 'Check the chart on the Review & Publish step, then publish it.' },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'chart-management',
-        title: 'Chart management',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Charts are managed from the Charts area of the contributor dashboard. What you can do with a chart depends on whether it is a draft or published; see Publishing lifecycle.',
           },
         ],
       },
