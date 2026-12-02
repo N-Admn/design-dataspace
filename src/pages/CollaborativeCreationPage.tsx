@@ -185,6 +185,7 @@ function CollaborativeCreationPage() {
         {step === 2 && (
           <CollaborativeStep2Connections
             connections={form.connections}
+            collaborativeId={editingId}
             onChange={(connections) => setForm((prev) => ({ ...prev, connections }))}
           />
         )}

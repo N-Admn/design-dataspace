@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { logoFit } from '@/lib/org-logo'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowLeft, ChevronLeft, ChevronRight, Menu } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Menu } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -19,6 +19,22 @@ const COLLAPSE_STORAGE_KEY = 'cds-sidebar-collapsed'
 function readStoredCollapsed(): boolean {
   if (typeof window === 'undefined') return false
   return window.localStorage.getItem(COLLAPSE_STORAGE_KEY) === '1'
+}
+
+const GROUPS_STORAGE_KEY = 'cds-sidebar-closed-groups-v4'
+/** Contribution, Account and More start folded; the person's own choice replaces this once they open or fold a group. */
+const DEFAULT_CLOSED_GROUPS = ['contribution', 'account', 'more', 'org-contribution', 'org-admin']
+
+function readClosedGroups(): string[] {
+  if (typeof window === 'undefined') return DEFAULT_CLOSED_GROUPS
+  try {
+    const stored = window.localStorage.getItem(GROUPS_STORAGE_KEY)
+    if (stored === null) return DEFAULT_CLOSED_GROUPS
+    const parsed = JSON.parse(stored)
+    return Array.isArray(parsed) ? parsed.filter((k): k is string => typeof k === 'string') : DEFAULT_CLOSED_GROUPS
+  } catch {
+    return DEFAULT_CLOSED_GROUPS
+  }
 }
 
 interface NavRowProps {
@@ -115,6 +131,8 @@ function ContributorSidebar({
   const identity = identityProp ?? (persona.id === 'john' ? DEFAULT_IDENTITY : { avatarLabel: persona.initials, name: persona.name })
   const [storedCollapsed, setCollapsed] = React.useState(readStoredCollapsed)
   const [helpOpen, setHelpOpen] = React.useState(false)
+  // Every group after the first (Overview) can be folded to its heading; the choice is remembered.
+  const [closedGroups, setClosedGroups] = React.useState<string[]>(readClosedGroups)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
   // Responsive Behaviour: ≥lg expanded (the user's collapse preference still applies), md–lg a collapsed rail,
   // <md no inline sidebar — the same navigation opens in a drawer from a compact trigger.
@@ -130,6 +148,17 @@ function ContributorSidebar({
   React.useEffect(() => setDrawerOpen(false), [location.pathname, isMdUp])
 
   const groups = visibleNavGroups(groupsProp ?? NAV_GROUPS)
+
+  React.useEffect(() => {
+    window.localStorage.setItem(GROUPS_STORAGE_KEY, JSON.stringify(closedGroups))
+  }, [closedGroups])
+
+  // Arriving at a page (a link, Back) opens the group it belongs to, so the current item is never hidden.
+  React.useEffect(() => {
+    const current = groups.find((g) => g.items.some((i) => isNavItemActive(i, location.pathname)))
+    if (current) setClosedGroups((prev) => (prev.includes(current.key) ? prev.filter((k) => k !== current.key) : prev))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname])
 
   const avatar = identity.avatarUrl ? (
     <img src={identity.avatarUrl} alt="" className={`size-12 shrink-0 rounded-full ${logoFit(identity.avatarUrl, 'p-2')}`} />
@@ -168,12 +197,21 @@ function ContributorSidebar({
             key={group.key}
             className={cn('flex flex-col gap-1', groupIndex > 0 && 'mt-3 border-t border-border pt-3')}
           >
-            {!collapsed && (
-              <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {group.label}
-              </p>
-            )}
-            {group.items.map((item) => (
+            {!collapsed &&
+              (groupIndex === 0 ? (
+                <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group.label}</p>
+              ) : (
+                <button
+                  type="button"
+                  aria-expanded={!closedGroups.includes(group.key)}
+                  onClick={() => setClosedGroups((prev) => (prev.includes(group.key) ? prev.filter((k) => k !== group.key) : [...prev, group.key]))}
+                  className="flex w-full items-center justify-between rounded-md px-3 pb-1 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {group.label}
+                  <ChevronDown className={cn('size-3.5 shrink-0 transition-transform', closedGroups.includes(group.key) && '-rotate-90')} aria-hidden="true" />
+                </button>
+              ))}
+            {(collapsed || groupIndex === 0 || !closedGroups.includes(group.key)) && group.items.map((item) => (
               <NavRow
                 key={item.key}
                 item={item}

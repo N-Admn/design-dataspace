@@ -1,4 +1,4 @@
-import { Archive, ListChecks, Pencil, Trash2, Users2 } from 'lucide-react'
+import { Archive, Pencil, Trash2, Users2 } from 'lucide-react'
 
 import { ManagementTable, type ManagementColumn, type ManagementFilterDef, type ManagementRowAction } from '@/components/shared/management-table/ManagementTable'
 import { ContentNameCell } from '@/components/shared/ContentNameCell'
@@ -16,7 +16,6 @@ interface CollaborativeListViewProps {
   onDeleteCollaborative: (id: string) => void
   onUnpublishCollaborative: (id: string) => void
   /** Opens the collaborative's Items view (who added what, waiting submissions, partners). Published ones only. */
-  onManageItems?: (id: string) => void
   loading?: boolean
   loadError?: boolean
   onRetry?: () => void
@@ -115,7 +114,6 @@ function CollaborativeListView({
   onEditCollaborative,
   onDeleteCollaborative,
   onUnpublishCollaborative,
-  onManageItems,
   loading,
   loadError,
   onRetry,
@@ -133,7 +131,6 @@ function CollaborativeListView({
       ]
     }
     return [
-      ...(onManageItems ? [{ key: 'items', icon: ListChecks, label: () => `Manage items: ${name}`, onClick: () => onManageItems(collaborative.id) } satisfies ManagementRowAction<CollaborativeRecord>] : []),
       { key: 'edit', icon: Pencil, label: () => `Edit ${name}`, onClick: () => onEditCollaborative(collaborative.id) },
       { key: 'unpublish', icon: Archive, label: () => `Unpublish ${name}`, onClick: () => onUnpublishCollaborative(collaborative.id), destructive: true },
     ]
