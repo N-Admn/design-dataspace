@@ -22,7 +22,7 @@ export const HOME_SUMMARY: Record<string, string> = {
   'navigating-the-platform': 'Learn how to find content, explore resource pages, and access the platform’s main sections.',
   datasets: 'What a dataset page contains, and how to add a dataset with its files and details.',
   'use-cases': 'What a use case page contains, and how to build and publish a use case story.',
-  'organisations-and-people': 'Understand organisation profiles, individual contributors, and content attribution.',
+  'profile-and-organisation': 'Edit your profile, your organisation’s profile and its members.',
   collaboratives: 'What a collaborative page contains, and how to set one up with its people and content.',
   'ai-models': 'What an AI model page contains, and how to add a model with its versions and access methods.',
   publications: 'What a publication page contains, and how to upload a publication’s files and details.',

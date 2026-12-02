@@ -15,14 +15,7 @@ const WIDTH = 1440
 
 /** [key, title, path, height (null = the whole page), callouts for prototype pages: [selector, label][], top (px cropped off the top, e.g. the site header)] */
 const SHOTS = [
-  ['usecase-builder', 'Use case: Builder', '/doc-captures/usecase-builder'],
-  ['usecase-connect', 'Use case: Connect', '/doc-captures/usecase-connect'],
-  ['collab-about', 'Collaborative: About', '/doc-captures/collab-about'],
-  ['collab-people', 'Collaborative: People', '/doc-captures/collab-people'],
-  ['publication-files', 'Publication: Files', '/doc-captures/publication-files'],
-  ['publication-details', 'Publication: Details', '/doc-captures/publication-details'],
   ['event-details', 'Event: Details', '/doc-captures/event-details'],
-  ['aimodel-page', 'An AI model page', '/doc-captures/aimodel-page'],
   ['event-page', 'An event page', '/doc-captures/event-page'],
   [
     'dataset-page',
@@ -40,41 +33,6 @@ const SHOTS = [
     ],
     // The site header and breadcrumb.
     124,
-  ],
-  [
-    'usecase-page',
-    'A use case page',
-    '/explore/use-cases/usecase-1',
-    1600,
-    [
-      ['main h1', 'Title, one-line summary and publisher'],
-      ['main aside nav', 'Contents of the story'],
-      ['main h2', 'The story, written in blocks'],
-    ],
-  ],
-  [
-    'collaborative-page',
-    'A collaborative page',
-    '/explore/collaboratives/collaborative-6',
-    1950,
-    [
-      ['main h1', 'Name, cover image and topics'],
-      ['section[aria-label="People & organisations"]', 'What it includes'],
-      ['section[aria-labelledby="about-heading"]', 'About this collaborative'],
-      ['section[aria-labelledby="explore-heading"]', 'Everything in it, searchable'],
-    ],
-  ],
-  [
-    'publication-page',
-    'A publication page',
-    '/explore/publications/publication-sample-policy-brief',
-    2150,
-    [
-      ['main h1', 'Type, title, topics and key facts'],
-      ['section[aria-label="Files and media"]', 'Files and media, read one at a time'],
-      ['section[aria-labelledby="pub-contributors"]', 'Information and contributors'],
-      ['section[aria-labelledby="pub-cite"]', 'Cite this'],
-    ],
   ],
 ]
 

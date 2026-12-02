@@ -364,20 +364,21 @@ export const CONTRIBUTING: Article[] = [
     intro:
       'The contributor dashboard provides an area for accessing and managing content associated with a user’s account or organisation, depending on the available permissions.',
     aliases: ['workspace', 'my organisations', 'members', 'roles', 'admin', 'editor', 'evaluator', 'invite', 'continue working', 'my workspace'],
-    related: ['content-contribution', 'publishing-lifecycle', 'organisations-and-people'],
+    related: ['content-contribution', 'publishing-lifecycle', 'profile-and-organisation'],
     sections: [
       {
         id: 'the-dashboard',
         title: 'The dashboard',
         blocks: [
-          { type: 'p', text: 'The dashboard is where you choose where to work, and where unfinished work is waiting.' },
-          { type: 'visual', visual: shot('dash-home', { alt: 'The dashboard with My Workspace, Organisation Workspace and the Continue Working list.' }) },
+          {
+            type: 'p',
+            text: 'Choose Dashboard in the account menu to open the User Dashboard. It asks where you want to work:',
+          },
           {
             type: 'defs',
             items: [
-              { term: 'My Workspace', desc: 'Your individual contributions: datasets, use cases, AI models, collaboratives, charts and events.' },
-              { term: 'Organisation Workspace', desc: 'Contributions on behalf of an organisation you belong to.' },
-              { term: 'Continue Working', desc: 'Drafts and unpublished edits across your personal and organisation workspaces. Continue reopens the record where you left off.' },
+              { term: 'My Dashboard', desc: 'Your individual contributions.' },
+              { term: 'Organizations', desc: 'The organisations you belong to. Choose one to work on its behalf.' },
             ],
           },
         ],
@@ -388,7 +389,7 @@ export const CONTRIBUTING: Article[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Users contributing individually work from My Workspace. Its sidebar lists the content types under Contribution (Datasets, Use Cases, Collaboratives, AI Models, Publications, Charts and Events), a Profile under Account, and Help & Support.',
+            text: 'Users contributing individually work from My Dashboard. Its sidebar lists the content types under Contribution (Datasets, Use Cases, AI Models, Publications, Collaboratives, Charts and Events) and Profile under Account. An organisation’s sidebar shows its name and logo at the top and adds Admin & Members. Dashboard, at the foot of the sidebar, goes back to the User Dashboard, and the arrow beside it collapses the sidebar.',
           },
           {
             type: 'p',

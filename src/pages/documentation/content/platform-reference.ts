@@ -1,102 +1,89 @@
 import { shot } from '@/pages/documentation/content/shots'
-import type { Article } from '@/pages/documentation/content/types'
+import { PLATFORM_SHOTS, type PlatformShotKey } from '@/pages/documentation/content/platform-screenshots'
+import type { Article, MediaSpec } from '@/pages/documentation/content/types'
+
+/** A real capture of the platform (scripts/prepare-doc-screenshots.mjs). */
+const capture = (key: PlatformShotKey, alt: string): MediaSpec => {
+  const s = PLATFORM_SHOTS[key]
+  return { kind: 'media', title: s.title, alt, src: s.src, aspect: s.aspect, callouts: s.callouts }
+}
 
 export const PLATFORM_REFERENCE: Article[] = [
   {
-    slug: 'organisations-and-people',
-    title: 'Organisations & People',
+    slug: 'profile-and-organisation',
+    title: 'Manage your profile and your organisation',
     group: 'platform-reference',
-    intro:
-      'CivicDataSpace includes organisation profiles and individual people associated with platform contributions. Organisations and people are separate entities.',
-    aliases: ['community', 'publishers', 'directory', 'profile', 'contributor', 'attribution', 'affiliation', 'members'],
-    related: ['collaboratives', 'dashboard-and-organisations'],
+    intro: 'Keep your own profile up to date and, if you work for an organisation, its profile and its members.',
+    aliases: ['profile', 'organisation', 'organization', 'members', 'admin', 'roles', 'add member', 'bio', 'logo', 'publishers', 'account'],
+    related: ['navigating-the-platform', 'dashboard-and-organisations'],
     sections: [
       {
-        id: 'the-directory',
-        title: 'The Community directory',
+        id: 'choose-a-workspace',
+        title: 'Choose a workspace',
         blocks: [
           {
             type: 'p',
-            text: 'Organisations and People are listed on the Community page, in two tabs that never overlap: an organisation is never listed under People, and a person is never listed under Organisations.',
+            text: 'Click your avatar at the top right and choose Dashboard. Choose My Dashboard to work on your own profile, or Organizations to work on an organisation you belong to.',
           },
-          { type: 'visual', visual: shot('community-organisations', { alt: 'The Community page on its Organisations tab, with the search field, the filters and organisation cards.' }) },
-          {
-            type: 'defs',
-            items: [
-              { term: 'Organisations', desc: 'Every organisation with a public profile, whether or not it has published anything.' },
-              { term: 'People', desc: 'Individuals with at least one published contribution, affiliated with an organisation or publishing independently.' },
-            ],
-          },
-          {
-            type: 'p',
-            text: 'Each tab has its own search, filters and sorting, and each tab’s count reflects its own records. Organisations can be filtered by type and by the content they publish; people by the content they publish and when they last published. A card shows the name, a short description, where they are based and, for organisations, how many people belong; its footer shows how many contributions have been published.',
-          },
-          { type: 'visual', visual: shot('community-people', { alt: 'The People tab of the Community page.' }) },
+          { type: 'visual', visual: capture('nav-user-dashboard', 'The User Dashboard with two choices: My Dashboard and Organizations.') },
         ],
       },
       {
-        id: 'organisation-profiles',
-        title: 'Organisation profiles',
+        id: 'your-profile',
+        title: 'Your profile',
         blocks: [
-          { type: 'p', text: 'An organisation profile provides information about an organisation and may connect it to relevant platform content.' },
-          { type: 'visual', visual: shot('org-profile', { alt: 'An organisation profile with its logo, name, type and website, counts of its published content, an About section and its people.' }) },
+          { type: 'p', text: 'In My Dashboard, choose Profile under Account. This is how you appear on CivicDataSpace.' },
+          { type: 'visual', visual: capture('profile-mine', 'My Profile: Personal information with First Name, Last Name, Email and Location, and About with a bio.') },
+          {
+            type: 'table',
+            headers: ['Field', 'Required', 'What to enter'],
+            rows: [
+              ['First Name and Last Name', 'Yes', 'Your name, as others will see it.'],
+              ['Email', '—', 'Linked to your account. It can’t be changed here.'],
+              ['Location', 'No', 'Your city and country.'],
+              ['Bio', 'No', 'Your role, expertise or areas of interest, in up to 500 characters.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'organisation-profile',
+        title: 'Your organisation’s profile',
+        blocks: [
+          { type: 'p', text: 'In Organizations, choose the organisation, then choose Profile under Account. This is how the organisation appears on CivicDataSpace.' },
+          { type: 'visual', visual: capture('profile-organisation', 'My Organization Profile: Organization details with Name, Email, Organization Type, Homepage and Location, and About with the description and logo.') },
+          {
+            type: 'table',
+            headers: ['Field', 'Required', 'What to enter'],
+            rows: [
+              ['Name', 'Yes', 'The organisation’s name.'],
+              ['Email', '—', 'Linked to the organisation. It can’t be changed here.'],
+              ['Organization Type', 'No', 'What kind of organisation it is, e.g. a private company.'],
+              ['Homepage', 'No', 'Its website.'],
+              ['Location', 'No', 'Where it is based.'],
+              ['Description', 'Yes', 'What the organisation does.'],
+              ['Organization logo', 'No', 'Replace or remove the logo.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'members',
+        title: 'Your organisation’s members',
+        blocks: [
+          {
+            type: 'p',
+            text: 'If you are an admin of the organisation, choose Admin & Members in its sidebar to add and manage who works on its behalf. Each member is listed with their email, role and the date they joined.',
+          },
+          { type: 'visual', visual: capture('profile-members', 'Admin & Members: a search, Filter and Columns, Add Member, and the members with their email, role, date joined and actions.') },
           {
             type: 'list',
             items: [
-              'The organisation’s name, type, location, website and logo.',
-              'Counts of what it has published: datasets, use cases, publications, collaboratives, events and AI models.',
-              'An About section with its description.',
-              'The people who belong to it, each with a profile of their own.',
-              'A way to ask to join the organisation.',
-              'A tab for each kind of content it has published.',
+              'Add Member adds someone to the organisation.',
+              'Each member has a role: Admin, Editor or Auditor.',
+              'The pencil changes a member’s details, and the bin removes them from the organisation.',
+              'Search, Filter and Columns help in a long list.',
             ],
-          },
-          { type: 'note', tone: 'note', text: 'An organisation can have a profile even if it has not published content on CivicDataSpace.' },
-        ],
-      },
-      {
-        id: 'people-profiles',
-        title: 'People profiles',
-        blocks: [
-          {
-            type: 'p',
-            text: 'People represent individual contributors. A person may be affiliated with an organisation or contribute independently. A profile is labelled “Individual publisher”.',
-          },
-          { type: 'visual', visual: shot('person-profile', { alt: 'A person’s profile with their photo, name, headline, location, links elsewhere, organisations, areas of expertise and counts of what they have published.' }) },
-          {
-            type: 'list',
-            items: [
-              'Name, headline and location.',
-              'Links to their profiles elsewhere (for example GitHub, LinkedIn or X), when they have provided them.',
-              'The organisations they belong to, if any. A person who contributes independently shows none.',
-              'An About section and areas of expertise.',
-              'Counts of what they are credited on, and a tab for each kind of content.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 'content-attribution',
-        title: 'Content attribution',
-        blocks: [
-          {
-            type: 'p',
-            text: 'The individual who contributes a record, the organisation associated with it, and the publisher displayed on the record may represent different roles. They follow the information stored on the record and are not inferred.',
-          },
-          {
-            type: 'visual',
-            visual: {
-              kind: 'diagram',
-              title: 'Organisation, person and content',
-              layout: 'hub',
-              hub: { label: 'Published content', caption: 'A dataset, use case, collaborative or other record' },
-              nodes: [
-                { label: 'Organisation', caption: 'Has a profile and may have members' },
-                { label: 'Person', caption: 'Affiliated with an organisation, or independent' },
-                { label: 'Publisher shown on the record', caption: 'Taken from where the record was published' },
-              ],
-              caption: 'These are three separate relationships. A record can show one, two or all three.',
-            },
           },
         ],
       },

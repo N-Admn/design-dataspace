@@ -51,6 +51,36 @@ export const CONTENT_TYPES: Article[] = [
         ],
       },
       {
+        id: 'records-and-resources',
+        title: 'Dataset records and resources',
+        blocks: [
+          {
+            type: 'defs',
+            items: [
+              { term: 'Dataset record', desc: 'Describes the dataset and its metadata.' },
+              {
+                term: 'Resource',
+                desc: 'A file that belongs to a dataset. It is either uploaded directly or imported from a public platform (Kaggle, GitHub or Hugging Face) by its URL. Each resource has its own title and description.',
+              },
+            ],
+          },
+          {
+            type: 'visual',
+            visual: {
+              kind: 'diagram',
+              title: 'Dataset record and its resources',
+              layout: 'hub',
+              hub: { label: 'Dataset record', caption: 'Name, description, sector, geography, sources, licence, access' },
+              nodes: [
+                { label: 'Resource: uploaded file', caption: 'Added by direct upload' },
+                { label: 'Resource: imported file', caption: 'Imported from Kaggle, GitHub or Hugging Face' },
+              ],
+              caption: 'One dataset record can have several resources.',
+            },
+          },
+        ],
+      },
+      {
         id: 'the-dataset-page',
         title: 'The dataset page',
         blocks: [
@@ -154,16 +184,19 @@ export const CONTENT_TYPES: Article[] = [
         id: 'the-use-case-page',
         title: 'The use case page',
         blocks: [
-          { type: 'visual', visual: shot('usecase-page', 'A use case page: the title, one-line summary and publisher over a cover image, then the story beside its contents list.') },
+          {
+            type: 'visual',
+            visual: capture('usecase-page', 'A use case page: place, date, title and publisher; the cover image; Share and the contributors beside the story; Explore the data; Datasets behind this story; and the tags, SDG goals and sector.'),
+          },
           {
             type: 'defs',
             items: [
-              { term: 'Cover', desc: 'The title, a one-line summary and a cover image, with Share.' },
-              { term: 'Topics', desc: 'The use case’s tags, SDG goals and sector. Each opens Search with that topic.' },
-              { term: 'Contents', desc: 'A list of the story’s headings that follows you down the page, and the contributors.' },
+              { term: 'Header', desc: 'Where the use case is set and when it was published, its title, and the publisher, followed by a cover image.' },
+              { term: 'Share and contributors', desc: 'Share the use case by X, LinkedIn, Facebook, email or link, and see the organisations and people who contributed.' },
               { term: 'The story', desc: 'Text, images, charts, highlighted figures and embedded links, in the order the author arranged them.' },
-              { term: 'Datasets behind this story', desc: 'The datasets the use case draws on, each with its sector, geography, publisher and a download link.' },
               { term: 'Explore the data', desc: 'An embedded dashboard, when the use case has one.' },
+              { term: 'Datasets behind this story', desc: 'The datasets the use case draws on, each with its last update, downloads and geography.' },
+              { term: 'Tags, SDG Goals and Sector', desc: 'The topics the use case belongs to.' },
             ],
           },
         ],
@@ -178,37 +211,64 @@ export const CONTENT_TYPES: Article[] = [
             steps: [
               {
                 title: 'Builder: write the story',
-                text: 'Give the use case a title, a one-line subtitle and a cover image. Build the story from blocks: Text, Image, Chart (one of your published charts), Highlight (a key figure with supporting text) and Link / Embed. Blocks can be moved, duplicated or deleted. You can also embed one dashboard by pasting its URL from a provider such as Superset.',
-                visual: { ...shot('usecase-builder', 'The Builder step: title, subtitle and cover image, the story as a list of blocks, and the Embedded Dashboard field.'), calloutList: false },
+                text: 'Builder is where the use case takes shape. Start with Basic Information: a thumbnail, a title and a one-line subtitle. A new use case starts with a dated name, such as “New use_case 09 Jun 2026”: replace it with a clear one. Then tell the story under Content. If you want to show the data behind it in more depth, embed a dashboard: paste its URL and choose Save Dashboard. Changes save as you go.',
+                visuals: [
+                  capture('usecase-builder-1', 'The Builder step: Basic Information with Thumbnail, Use Case Title and Subtitle.', undefined, false),
+                  capture('usecase-builder-2', 'The rest of Builder: Content with a text block, a chart and a highlight, Add Content, and Embedded Dashboard with Dashboard URL and Save Dashboard.', undefined, false),
+                ],
                 blocks: [
                   {
                     type: 'table',
                     headers: FIELD_HEADERS,
-                    marks: [1, 2, 3],
+                    marks: [1, 2, 3, 4, 5],
                     rows: [
+                      ['Thumbnail', 'Yes', 'An image that represents the use case: JPG, PNG or WEBP, up to 20 MB.'],
                       ['Use Case Title', 'Yes', 'A clear title for the story.'],
                       ['Subtitle', 'No', 'A short, one-line summary.'],
-                      ['Dashboard URL', 'No', 'One external dashboard to embed.'],
+                      ['Content', 'Yes', 'The actual content of your use case: its explanation, or story. See more below.'],
+                      ['Dashboard URL', 'No', 'One external dashboard to embed, e.g. from Superset.'],
                     ],
+                  },
+                  {
+                    type: 'p',
+                    text: 'Content is the story itself, the part readers spend the most time on. Write it for someone who doesn’t know the work: what the problem was, what was done with the data, what it showed and what changed as a result. Build it from blocks, in the order you want them read. Choose Add Content and pick a block:',
+                  },
+                  {
+                    type: 'table',
+                    headers: ['Block', 'What it adds', 'Use it for'],
+                    rows: [
+                      ['Text', 'Formatted writing: headings, quotes, bold, italic and underline, bulleted and numbered lists, and links.', 'Explaining the problem, the approach and what was found.'],
+                      ['Image', 'A picture from a pasted image URL, with an optional caption.', 'Photos from the field, maps or diagrams.'],
+                      ['Chart', 'One of your charts, or your organisation’s when you work for one, with an optional caption. Make the chart first, under Charts in your dashboard.', 'Showing the data behind a point you make.'],
+                      ['Highlight', 'A key figure or finding in large type, with optional supporting text.', 'The result you want readers to remember, e.g. “32% reduction in maternal mortality”.'],
+                      ['Link / Embed', 'A labelled link with an optional description.', 'Pointing to a full report, a tool or another resource.'],
+                    ],
+                  },
+                  {
+                    type: 'p',
+                    text: 'Click a block to edit it. Its toolbar moves it up or down, duplicates it or deletes it, and the tick finishes editing.',
                   },
                 ],
               },
               {
                 title: 'Connect: add context',
-                text: 'Classify the use case, connect the datasets it used, and add the people and organisations involved, each as a Contributor, Partner or Supporter. A dataset or organisation that isn’t on the platform yet can be added from here.',
-                visual: { ...shot('usecase-connect', 'The Connect step: Classification, two connected datasets, and people and organisations marked Contributor, Partner and Supporter.'), calloutList: false },
+                text: 'Classify the use case, connect the datasets it used, and add the people and organisations involved. Create New Dataset adds a dataset that isn’t on the platform yet, and Add New adds a person or organisation that isn’t listed.',
+                visuals: [
+                  capture('usecase-connect-1', 'The Connect step: Classification with Tags, SDG Goals, Sectors and Geography.', undefined, false),
+                  capture('usecase-connect-2', 'The rest of Connect: Datasets with a search and one connected dataset, and People & Organisations with a search and Add New.', undefined, false),
+                ],
                 blocks: [
                   {
                     type: 'table',
                     headers: FIELD_HEADERS,
                     marks: [1, 2, 3, 4, 5, 6],
                     rows: [
-                      ['Sectors', 'Yes', 'The sectors the use case belongs to.'],
-                      ['SDG Goals', 'Yes', 'The Sustainable Development Goals it contributes to.'],
                       ['Tags', 'No', 'Topics, to help people find it.'],
+                      ['SDG Goals', 'Yes', 'The Sustainable Development Goals it contributes to.'],
+                      ['Sectors', 'Yes', 'The sectors the use case belongs to.'],
                       ['Geography', 'No', 'The places it covers.'],
-                      ['Datasets', 'No', 'Published datasets the use case used. A new one needs a file, name, description, sector and licence.'],
-                      ['People & Organisations', 'No', 'Each as a Contributor, Partner or Supporter. A new organisation needs a name and organisation type.'],
+                      ['Datasets', 'Yes', 'Search the published datasets and add the ones the use case used. A new one needs a file, name, description, sector and licence.'],
+                      ['People & Organisations', 'No', 'Search for people and organisations on CivicDataSpace and add each as a Contributor, Partner or Supporter. A new organisation needs a name and organisation type.'],
                     ],
                   },
                 ],
@@ -234,16 +294,23 @@ export const CONTENT_TYPES: Article[] = [
         id: 'the-collaborative-page',
         title: 'The collaborative page',
         blocks: [
-          { type: 'visual', visual: shot('collaborative-page', 'A collaborative page: the name and topics, what it includes, the About section, and Explore this collaborative.') },
+          {
+            type: 'visual',
+            visual: capture('collaborative-page', 'A collaborative page: the name, sectors and SDG goals beside its numbers and cover image; About this collaborative with its connections and QR code; its datasets; and its organisations and partners.'),
+          },
           {
             type: 'defs',
             items: [
               {
-                term: 'Cover',
-                desc: 'The name, cover image, topics and SDG goals, with Share (including a QR code) and Collaborate, which opens the collaborative’s own site or emails its contact.',
+                term: 'Header',
+                desc: 'The name, its sectors and the SDG goals it works towards, the cover image, and how many contributors and organisations, datasets and use cases, and publications it includes. Collaborate opens the collaborative’s own site or emails its contact; Share shares the page.',
               },
-              { term: 'About', desc: 'The description, website, geography and last updated date, with how many use cases, publications, datasets, contributors and organisations it includes.' },
-              { term: 'Explore this collaborative', desc: 'Everything in it in one list. Filter by Use Cases, Publications, Datasets, Organisations and Partners, or Contributors; search; and sort.' },
+              {
+                term: 'About this collaborative',
+                desc: 'The description, website, geography and when it was last updated, then a line of what it connects (use cases, datasets, contributors, organisations and partners, and SDG goals) and a QR code that opens its page.',
+              },
+              { term: 'Datasets and use cases', desc: 'Everything connected to it, as cards. Load more shows the rest.' },
+              { term: 'Organisations and Partners', desc: 'The organisations working together in it, each marked Partner or Supporter.' },
             ],
           },
         ],
@@ -258,23 +325,26 @@ export const CONTENT_TYPES: Article[] = [
             steps: [
               {
                 title: 'About: what is this?',
-                text: 'Name and describe the collaborative, add a cover image and logo, and classify it.',
-                visual: { ...shot('collab-about', 'The About step: cover image and logo, name, subdomain, description and external link, and the classification fields.'), calloutList: false },
+                text: 'Introduce the collaborative: add a cover image and logo, name it, describe it and classify it. A new collaborative starts with a dated name, such as “New collaborative 02 Nov 2026”, and a subdomain made from it: replace both with clear ones. Changes save as you go.',
+                visuals: [
+                  capture('collab-about-1', 'The About step: Basic Information with the Cover Image and Logo upload areas.', undefined, false),
+                  capture('collab-about-2', 'The rest of About: Collaborative Name, Subdomain with its public address, Description, External Link, and Classification with Sectors, SDG Goals, Tags and Geography.', undefined, false),
+                ],
                 blocks: [
                   {
                     type: 'table',
                     headers: FIELD_HEADERS,
                     marks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
                     rows: [
-                      ['Cover Image', 'No', 'Shown on its page and cards.'],
-                      ['Logo', 'No', 'Shown beside its name.'],
+                      ['Cover Image', 'No', 'A wide image that represents the collaborative: JPG, PNG, WEBP or SVG, up to 20 MB. 16:9 (1280×720) works best.'],
+                      ['Logo', 'No', 'A square logo.'],
                       ['Collaborative Name', 'Yes', 'A clear name that describes the initiative.'],
-                      ['Subdomain', 'No', 'Its own web address on the platform.'],
+                      ['Subdomain', 'No', 'Its own web address on the platform, shown below the field as you type.'],
                       ['Description', 'Yes', 'The problem it addresses, why collaboration is needed, and what it aims to achieve.'],
                       ['External Link', 'No', 'Its website or another external resource.'],
                       ['Sectors', 'Yes', 'The sectors it works in.'],
                       ['SDG Goals', 'Yes', 'The Sustainable Development Goals it contributes to.'],
-                      ['Tags', 'No', 'Topics, to help people find it.'],
+                      ['Tags', 'No', 'Topics, to help people find it. Type a tag and press Enter.'],
                       ['Geography', 'No', 'The places it covers.'],
                     ],
                   },
@@ -282,10 +352,14 @@ export const CONTENT_TYPES: Article[] = [
               },
               {
                 title: 'People: who is involved?',
-                text: 'Add the people and organisations involved, each as a Contributor, Partner or Supporter. An organisation that isn’t registered yet can be added here.',
-                visual: shot('collab-people', 'The People step: organisations and a person, each marked Partner, Supporter or Contributor, and Add New Organization.'),
+                text: 'Search for the people and organisations involved and add each one with its role: Contributor, Partner or Supporter. Add New adds someone who isn’t on the platform yet.',
+                visual: capture('collab-people', 'The People step: a search, a person marked Contributor and an organisation marked Partner, and Add New.'),
               },
-              { title: 'Content: what is connected?', text: 'Connect the published use cases and datasets that are part of, or relate to, the collaborative.' },
+              {
+                title: 'Content: what is connected?',
+                text: 'Connect the published datasets and use cases that are part of, or relate to, the collaborative. Search for them, or use Connect Dataset and Connect Use Case. Create New Dataset and Create New Use Case start one that isn’t on the platform yet.',
+                visual: capture('collab-content', 'The Content step: Datasets with one connected dataset, and Use Cases with one connected use case, each with Connect and Create New buttons.'),
+              },
               { title: 'Review & Publish', text: 'Check that About, People and Content are complete, then publish.' },
             ],
           },
@@ -307,16 +381,17 @@ export const CONTENT_TYPES: Article[] = [
         id: 'the-ai-model-page',
         title: 'The AI model page',
         blocks: [
-          { type: 'visual', visual: shot('aimodel-page', 'An AI model page: the name, tags and About; the versions, one opened to show its notes, languages and provider; and the model details beside them.') },
+          { type: 'visual', visual: capture('aimodel-page', 'An AI model page: the AI Model label, tags, name and description; publisher, version and last updated; the Evaluate on ParakhAI banner; and the Overview tab with About this model and Model information.') },
           {
             type: 'defs',
             items: [
-              { term: 'About', desc: 'The model’s name, tags and description.' },
               {
-                term: 'Versions',
-                desc: 'Every public version and its lifecycle stage, with the primary one marked. View Details shows its notes, supported languages and provider configuration: the provider, the model and the endpoint.',
+                term: 'Header',
+                desc: 'The AI Model label with the model’s type and domain, its name and description, the publisher (which opens their CivicDataSpace profile), the primary version and its stage, and when it was last updated. Share sits above it.',
               },
-              { term: 'Model details', desc: 'Model type, domain, source, licence, sector and geography.' },
+              { term: 'Evaluate on ParakhAI', desc: 'Go to ParakhAI opens ParakhAI, where the model can be evaluated for risks and biases.' },
+              { term: 'Overview', desc: 'About this model: what it does, its intended use and who it is built for. Then Model information: model type, domain, languages and the model’s other details.' },
+              { term: 'Versions', desc: 'A list of the model’s public versions and their lifecycle stages, with the primary one marked. API and access details are not shown to visitors.' },
             ],
           },
         ],
@@ -422,14 +497,20 @@ export const CONTENT_TYPES: Article[] = [
         id: 'the-publication-page',
         title: 'The publication page',
         blocks: [
-          { type: 'visual', visual: shot('publication-page', 'A publication page: type, title and topics with its key facts; the files beside a viewer showing the PDF; then its information, contributors, source and citation.') },
+          {
+            type: 'visual',
+            visual: capture('publication-page', 'A publication page: the type, title, description, topics and publisher with its licence, files, publication date and source; Download files and Share; and Files and media, with a list of files beside a viewer.'),
+          },
           {
             type: 'defs',
             items: [
-              { term: 'Cover', desc: 'The publication type, title and topics, with its licence, publication date and source, and Share.' },
+              {
+                term: 'Header',
+                desc: 'The publication type, title and description, its sector and geography, and who published it. Below them: its licence, how many files it has, when it was published, and a link to the original source. Download files downloads them all; Share shares the page.',
+              },
               {
                 term: 'Files and media',
-                desc: 'Every file and video, read one at a time. Files open in the viewer and can be downloaded or opened in a new tab. YouTube videos load only when you press play.',
+                desc: 'Every file and video in a list. Choose one to view it beside the list: files open in a viewer and can be opened in a new tab or downloaded, and YouTube videos load only when you press play.',
               },
               { term: 'Information', desc: 'Resource type, publication date, licence and publisher, the contributors, the original source, and Cite this, which copies a ready-made citation.' },
             ],
@@ -446,13 +527,19 @@ export const CONTENT_TYPES: Article[] = [
             steps: [
               {
                 title: 'Files: upload files and videos',
-                text: 'Drag files onto the upload area or browse for them: PDF, DOC, DOCX, PPT or PPTX, up to 50 MB each. Add YouTube videos by their URL, with a description if it helps readers.',
-                visual: shot('publication-files', 'The Files step: an upload area with two uploaded files, and a YouTube URL with its description.'),
+                text: 'Drag files onto the upload area or browse for them: PDF, DOC, DOCX, PPT or PPTX, up to 50 MB each. To add a YouTube video, choose Add a YouTube video instead and paste its link. Everything you add is listed under Files: change the order with the arrows, add a description if it helps readers, and edit or delete each one. Changes save as you go.',
+                visuals: [
+                  capture('publication-files-1', 'The Files step: the upload area, Add a YouTube video instead, and the first uploaded file with its description field.'),
+                  capture('publication-files-2', 'More of the Files list: two more files and a YouTube video with its thumbnail, each with a description field.'),
+                ],
               },
               {
                 title: 'Details: name, describe and classify',
                 text: 'Fill in the basic information, add the contributors and classify the publication.',
-                visual: { ...shot('publication-details', 'The Details step: Basic Information, Contributors and Classification.'), calloutList: false },
+                visuals: [
+                  capture('publication-details-1', 'The Details step: Basic Information with Resource Name, Description / Abstract, Date and External Source Link.', undefined, false),
+                  capture('publication-details-2', 'The rest of Details: Contributors with a search and one contributor, and Classification with Resource Type, Usage Rights, Sector / Domain and Geography.', undefined, false),
+                ],
                 blocks: [
                   {
                     type: 'table',
@@ -463,9 +550,9 @@ export const CONTENT_TYPES: Article[] = [
                       ['Description / Abstract', 'Yes', 'A summary of what it covers.'],
                       ['Date', 'Yes', 'When it was published.'],
                       ['External Source Link', 'No', 'Where the original is published, if elsewhere.'],
-                      ['Contributors', 'No', 'The people who created it.'],
-                      ['Resource Type', 'Yes', 'What kind of publication it is, e.g. report or policy brief.'],
-                      ['Usage Rights', 'Yes', 'The licence it is shared under.'],
+                      ['Contributors', 'No', 'The people who created it. Search for each one and give them a role.'],
+                      ['Resource Type', 'Yes', 'What kind of publication it is, e.g. case study, report or policy brief.'],
+                      ['Usage Rights', 'Yes', 'The licence it is shared under, e.g. CC BY 4.0.'],
                       ['Sector / Domain', 'Yes', 'The sectors it belongs to.'],
                       ['Geography', 'Yes', 'The places it covers.'],
                     ],

@@ -1,0 +1,6 @@
+# Source screenshots that show people's email addresses, photos or personal links. scripts/prepare-doc-screenshots.mjs blurs or covers
+# them in the published pictures; the originals stay on the machine that took them.
+navigation/header-signed-in.png
+profiles/
+publications/details-2.png
+use-cases/builder-3.png

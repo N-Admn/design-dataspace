@@ -1,5 +1,13 @@
 import { shot } from '@/pages/documentation/content/shots'
-import type { Article } from '@/pages/documentation/content/types'
+import { PLATFORM_SHOTS, type PlatformShotKey } from '@/pages/documentation/content/platform-screenshots'
+import type { Article, MediaSpec } from '@/pages/documentation/content/types'
+
+/** A real capture of the platform (scripts/prepare-doc-screenshots.mjs). */
+const capture = (key: PlatformShotKey, alt: string): MediaSpec => {
+  const s = PLATFORM_SHOTS[key]
+  const width = Number(s.aspect.split('/')[0])
+  return { kind: 'media', title: s.title, alt, src: s.src, aspect: s.aspect, callouts: s.callouts, maxWidth: width < 900 ? width : undefined }
+}
 
 export const GETTING_STARTED: Article[] = [
   {
@@ -139,100 +147,33 @@ export const GETTING_STARTED: Article[] = [
     title: 'Navigating the platform',
     group: 'getting-started',
     intro: 'Learn how to move through CivicDataSpace, discover resources, and access relevant content.',
-    aliases: ['navigation', 'menu', 'search', 'discover', 'sign in', 'register', 'login', 'header', 'filters', 'breadcrumb', 'language'],
+    aliases: ['navigation', 'menu', 'explore', 'publishers', 'sectors', 'dashboard', 'avatar', 'sign in', 'register', 'login', 'header', 'filters', 'breadcrumb', 'language'],
     related: ['introduction', 'datasets', 'content-contribution'],
     sections: [
       {
         id: 'main-navigation',
         title: 'Main navigation',
         blocks: [
-          { type: 'p', text: 'The header runs across every page. It carries the platform’s main sections, a language picker, and the account button. Below it, a breadcrumb shows where you are and lets you step back.' },
-          { type: 'visual', visual: shot('nav-header', { alt: 'The CivicDataSpace header with its logo, the Search, Discover, Collaboratives and More items, the language picker and the Log In / Sign Up button.' }) },
+          {
+            type: 'p',
+            text: 'The header runs across every page. It carries the platform’s main sections, the account menu and a language picker. Below it, a breadcrumb shows where you are and lets you step back.',
+          },
+          {
+            type: 'visual',
+            visual: capture('nav-header', 'The CivicDataSpace header, signed in: Explore, Sectors, Use Cases, Events, Collaboratives, Publishers and About Us, the account menu open with Dashboard and Log Out, and the language picker.'),
+          },
           {
             type: 'defs',
             items: [
-              { term: 'Search', desc: 'Find content through the platform’s unified search, with a tab for each content type.' },
-              {
-                term: 'Discover',
-                desc: 'A menu that groups content into Knowledge (Datasets, Publications, AI Models), Stories (Use Cases, Collaboratives) and Community (Events, People, Organisations).',
-              },
-              { term: 'Collaboratives', desc: 'A menu of featured initiatives that bring related resources and contributors together.' },
-              { term: 'More', desc: 'Additional sections and information, including About Us, Contact, Privacy & Policy and Resources such as this documentation.' },
-              { term: 'Language', desc: 'The language picker, an icon at the right of the header.' },
-              { term: 'Log In / Sign Up', desc: 'The button at the right of the header for signing in or registering. Once you are signed in it is replaced by your account menu.' },
+              { term: 'Search', desc: 'The magnifying glass opens a search box. It is left out of the home page, which has its own search.' },
+              { term: 'Explore', desc: 'A menu with Datasets, Prompts and Publications.' },
+              { term: 'Sectors', desc: 'Content grouped by sector, such as health or climate.' },
+              { term: 'Use Cases, Events and Collaboratives', desc: 'The listing of each.' },
+              { term: 'Publishers', desc: 'The organisations and people who publish on the platform.' },
+              { term: 'About Us', desc: 'About CivicDataSpace.' },
+              { term: 'Account', desc: 'Login / Sign Up when you are signed out. Once you are signed in, your initials, which open a menu with your name and email, Dashboard and Log Out.' },
+              { term: 'Language', desc: 'The language picker, at the far right.' },
             ],
-          },
-        ],
-      },
-      {
-        id: 'discover-menu',
-        title: 'The Discover menu',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Hover over or click Discover to open it. The groups on the left switch what the right-hand side lists; each item opens that content type in Search.',
-          },
-          { type: 'visual', visual: shot('nav-discover-menu', { alt: 'The open Discover menu with Knowledge, Stories and Community on the left and the Knowledge items on the right.' }) },
-          {
-            type: 'p',
-            text: 'At the foot of the menu, “Contribute to CivicDataSpace” leads into the contributor features for people who want to share datasets, use cases and other resources.',
-          },
-        ],
-      },
-      {
-        id: 'searching',
-        title: 'Searching and filtering',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Search is the platform’s one listing page. Type in the field and press Enter, or choose a tab to browse a single content type. Each tab shows how many records it holds, and the heading and description under the tabs name the type you are viewing.',
-          },
-          { type: 'visual', visual: shot('search-datasets', { alt: 'The Search page on its Datasets tab with the search field, the content type tabs, the filter rail, the sort control and dataset cards.' }) },
-          {
-            type: 'list',
-            items: [
-              'With nothing typed, Search suggests popular topics and popular searches to start from.',
-              'The filter rail on the left changes with the type. Every tab can be filtered by when it was updated, and then by one more thing: Sector for datasets and AI models, SDG goals for use cases and collaboratives, resource type for publications and event type for events. Each option shows how many records match.',
-              'Sort changes the order (for example, by relevance), and the toggle beside it switches between list and grid views.',
-              'A tab can offer a button for contributing that kind of content; the Datasets tab, for example, has Contribute Dataset.',
-              '“Close search” returns you to the page you came from.',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'note',
-            text: 'Which filters appear depends on the content type and on what the current results contain. An option that matches nothing is not shown.',
-          },
-        ],
-      },
-      {
-        id: 'detail-pages',
-        title: 'Opening a record',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Click a card to open the record’s detail page. A Back link and the breadcrumb take you to where you came from. What a detail page shows depends on the content type:',
-          },
-          {
-            type: 'table',
-            headers: ['Content', 'The page shows'],
-            rows: [
-              ['Dataset', 'A summary card, then four views: Data (the files and a preview), Visualisations (its charts), Metadata (description, details, sources and publisher) and Applications (the use cases, collaboratives and events that use it).'],
-              ['Use case', 'A title and summary, the story in sections, an embedded dashboard where one is provided, and the datasets behind it.'],
-              ['Collaborative', 'Headline figures, the SDG goals it works towards, a description, and one search across everything connected to it.'],
-              ['AI model', 'What the model does, who it is for, its versions and how each can be accessed.'],
-              ['Organisation or person', 'A profile with counts, an About section and a tab for each kind of content they have published.'],
-            ],
-          },
-        ],
-      },
-      {
-        id: 'community',
-        title: 'Finding organisations and people',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Organisations and People are under Discover, in the Community group. They open the Community page, which lists them in two tabs. See Organisations & People for how the two relate.',
           },
         ],
       },
@@ -240,12 +181,18 @@ export const GETTING_STARTED: Article[] = [
         id: 'signing-in',
         title: 'Signing in and contributing',
         blocks: [
-          { type: 'p', text: 'Use Log In / Sign Up in the header to sign in or register, and gain access to the available contribution and management features.' },
+          { type: 'p', text: 'Use Login / Sign Up in the header to sign in or register, and gain access to the contribution and management features.' },
           { type: 'visual', visual: shot('auth-sign-in', { alt: 'The sign-in page.' }) },
           {
             type: 'p',
-            text: 'Once you are signed in, the Dashboard is where you create and manage content. See Content contribution and Dashboard & organisations.',
+            text: 'Once you are signed in, click your avatar at the top right and choose Dashboard. Then choose whether to contribute individually, in My Dashboard, or as part of an organisation, in Organizations.',
           },
+          { type: 'visual', visual: capture('nav-user-dashboard', 'The User Dashboard with two choices: My Dashboard and Organizations.') },
+          {
+            type: 'p',
+            text: 'In the dashboard, the sidebar lists the kinds of content you can add and manage: Datasets, Use Cases, AI Models, Publications, Collaboratives, Charts and Events. Choose one to see what you have added and to add more. In an organisation’s dashboard the sidebar also has Admin & Members, for the organisation’s team. Profile is under Account, and Dashboard at the foot takes you back to choose again. See Content contribution and Dashboard & organisations.',
+          },
+          { type: 'visual', visual: capture('nav-org-sidebar', 'An organisation’s dashboard sidebar: the organisation’s name and logo; Datasets, Admin & Members, Use Cases, AI Models, Publications, Collaboratives, Charts and Events; Profile; and Dashboard.') },
         ],
       },
     ],

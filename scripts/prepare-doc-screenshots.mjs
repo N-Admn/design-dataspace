@@ -14,6 +14,368 @@ const SRC = 'visuals/documentation'
 
 const SHOTS = [
   {
+    key: 'profile-mine',
+    title: 'My Profile',
+    parts: [
+      {
+        file: 'profiles/my-profile.png',
+        crop: [18, 40, 1852, 730],
+        // The email address, and initials in place of the profile photo.
+        cover: [
+          [292, 364, 260, 26, '', 0, 0, undefined, { blur: 6 }],
+          [26, 70, 62, 62, '', 0, 0, undefined, { sample: [100, 150] }],
+          [30, 74, 54, 54, 'UR', 57, 101, '600 18px Inter, "Segoe UI", Arial, sans-serif', { circle: true, fill: '#fdba74', color: '#18181b', align: 'center' }],
+        ],
+      },
+    ],
+    callouts: [
+      [14, 497, 'Profile, under Account'],
+      [254, 144, 'Personal information'],
+      [254, 533, 'About: a short bio'],
+    ],
+  },
+  {
+    key: 'profile-organisation',
+    title: 'My Organization Profile',
+    parts: [
+      {
+        file: 'profiles/org-profile.png',
+        crop: [18, 40, 1852, 786],
+        // The organisation's email address and location.
+        cover: [
+          [1068, 282, 260, 26, '', 0, 0, undefined, { blur: 6 }],
+          [292, 474, 240, 26, '', 0, 0, undefined, { blur: 6 }],
+        ],
+      },
+    ],
+    callouts: [
+      [14, 539, 'Profile, under Account'],
+      [255, 144, 'Organization details'],
+      [255, 533, 'About: description and logo'],
+    ],
+  },
+  {
+    key: 'profile-members',
+    title: 'Admin & Members',
+    parts: [
+      {
+        file: 'profiles/org-members.png',
+        crop: [18, 40, 1852, 680],
+        // Every member's email address.
+        cover: [[830, 232, 270, 430, '', 0, 0, undefined, { blur: 6 }]],
+      },
+    ],
+    callouts: [
+      [14, 194, 'Admin & Members'],
+      [1677, 47, 'Add Member'],
+      [228, 117, 'Search, filter and choose columns'],
+      [1240, 166, 'Each member’s role'],
+      [1760, 210, 'Edit or remove a member'],
+    ],
+  },
+  {
+    key: 'publication-page',
+    title: 'A publication page',
+    parts: [
+      {
+        file: 'publications/page.png',
+        // The content column, without the breadcrumb or scrollbars.
+        crop: [280, 40, 1340, 782],
+        // A sample description in place of the test one.
+        cover: [[330, 255, 500, 24, "How open South Asia’s water data is, country by country, and what is still missing.", 332, 267, '14px Inter, "Segoe UI", Arial, sans-serif', { sample: [320, 250], color: '#52525b' }]],
+      },
+    ],
+    callouts: [
+      [32, 139, 'Type, title, description, topics and publisher'],
+      [1086, 51, 'Download all the files, or Share'],
+      [32, 412, 'Licence, number of files, publication date and source'],
+      [190, 541, 'Files and media: choose one to view it'],
+      [1030, 625, 'Open the file in a new tab, or download it'],
+    ],
+  },
+  {
+    key: 'publication-files-1',
+    title: 'Publication: Files',
+    parts: [{ file: 'publications/files-1.png', crop: [0, 0, 1636, 765] }],
+    callouts: [
+      [640, 358, 'Drag files here, or browse for them', 1],
+      [50, 558, 'Or add a YouTube video', 2],
+      [50, 686, 'Change the order', 3],
+      [1480, 689, 'Edit or delete a file', 4],
+      [88, 746, 'Add a description (optional)', 5],
+    ],
+  },
+  {
+    key: 'publication-files-2',
+    title: 'Publication: Files (continued)',
+    parts: [{ file: 'publications/files-2.png', crop: [0, 0, 1616, 560] }],
+    callouts: [[56, 350, 'A YouTube video, shown with its thumbnail', 6]],
+  },
+  {
+    key: 'publication-details-1',
+    title: 'Publication: Details',
+    parts: [
+      {
+        file: 'publications/details-1.png',
+        crop: [0, 0, 1635, 680],
+        cover: [[82, 408, 900, 22, "How open South Asia’s water data is, country by country, and what is still missing.", 86, 419, '14px Inter, "Segoe UI", Arial, sans-serif']],
+      },
+    ],
+    callouts: [
+      [30, 302, 'Resource Name', 1],
+      [30, 384, 'Description / Abstract', 2],
+      [30, 529, 'Date', 3],
+      [30, 611, 'External Source Link', 4],
+    ],
+  },
+  {
+    key: 'publication-details-2',
+    title: 'Publication: Details (continued)',
+    parts: [
+      {
+        file: 'publications/details-2.png',
+        crop: [0, 0, 1640, 605],
+        // The contributor's email address.
+        cover: [
+          [122, 207, 126, 20, '', 0, 0, undefined, { blur: 5 }],
+          // Initials in place of the profile photo.
+          [83, 190, 34, 34, '', 0, 0],
+          [84, 191, 32, 32, 'UR', 100, 207, '600 12px Inter, "Segoe UI", Arial, sans-serif', { circle: true, fill: '#fdba74', color: '#18181b', align: 'center' }],
+        ],
+      },
+    ],
+    callouts: [
+      [30, 58, 'Contributors', 5],
+      [30, 360, 'Resource Type', 6],
+      [790, 360, 'Usage Rights', 7],
+      [30, 438, 'Sector / Domain', 8],
+      [30, 521, 'Geography', 9],
+    ],
+  },
+  {
+    key: 'collaborative-page',
+    title: 'A collaborative page',
+    // Three screenshots down the page, each cropped to the content column: no site header, breadcrumb or scrollbars.
+    parts: [
+      { file: 'collaboratives/page-1.png', crop: [270, 150, 1350, 695] },
+      { file: 'collaboratives/page-2.png', crop: [270, 50, 1350, 680] },
+      { file: 'collaboratives/page-3.png', crop: [270, 150, 1350, 615] },
+    ],
+    callouts: [
+      [20, 120, 'Name, sectors and SDG goals'],
+      [1112, 29, 'Collaborate, and Share'],
+      [556, 95, 'What it includes, in numbers'],
+      [12, 725, 'About this collaborative: description, website, geography and last updated'],
+      [12, 1208, 'What it connects, and a QR code to its page'],
+      [12, 1409, 'The datasets and use cases in it'],
+      [12, 1707, 'Organisations and Partners, with each one’s role'],
+    ],
+  },
+  {
+    key: 'collab-about-1',
+    title: 'Collaborative: About',
+    parts: [{ file: 'collaboratives/about-1.png', crop: [0, 0, 1660, 737] }],
+    callouts: [
+      [30, 308, 'Cover Image', 1],
+      [30, 576, 'Logo', 2],
+    ],
+  },
+  {
+    key: 'collab-about-2',
+    title: 'Collaborative: About (continued)',
+    parts: [
+      { file: 'collaboratives/about-2.png', crop: [0, 0, 1636, 670] },
+      { file: 'collaboratives/about-3.png', crop: [0, 150, 1632, 428] },
+    ],
+    callouts: [
+      [250, 49, 'Collaborative Name', 3],
+      [28, 158, 'Subdomain', 4],
+      [28, 268, 'Description', 5],
+      [28, 570, 'External Link', 6],
+      [28, 773, 'Sectors', 7],
+      [28, 856, 'SDG Goals', 8],
+      [28, 938, 'Tags', 9],
+      [28, 1021, 'Geography', 10],
+    ],
+  },
+  {
+    key: 'collab-people',
+    title: 'Collaborative: People',
+    parts: [{ file: 'collaboratives/people.png', crop: [0, 0, 1633, 500] }],
+    callouts: [
+      [30, 317, 'Search for people and organisations on the platform'],
+      [1345, 382, 'Each one’s role: Contributor, Partner or Supporter'],
+      [1445, 234, 'Add someone who isn’t listed yet'],
+    ],
+  },
+  {
+    key: 'collab-content',
+    title: 'Collaborative: Content',
+    parts: [{ file: 'collaboratives/content.png', crop: [0, 0, 1641, 690] }],
+    callouts: [
+      [36, 236, 'Datasets: search and connect published ones'],
+      [1232, 238, 'Connect a dataset, or create a new one'],
+      [36, 484, 'Use Cases: the same, for use cases'],
+    ],
+  },
+  {
+    key: 'usecase-builder-1',
+    title: 'Use case: Builder',
+    parts: [
+      {
+        file: 'use-cases/builder-1.png',
+        crop: [0, 0, 1647, 675],
+        // A tidy file name and a sample subtitle in place of the test ones.
+        cover: [
+          [155, 390, 400, 26, 'climate-health-cover.png', 159, 402, '600 15px Inter, "Segoe UI", Arial, sans-serif'],
+          [85, 597, 300, 26, 'How climate data helps predict leishmaniasis', 91, 610, '15px Inter, "Segoe UI", Arial, sans-serif'],
+        ],
+      },
+    ],
+    callouts: [
+      [32, 325, 'Thumbnail', 1],
+      [32, 492, 'Use Case Title', 2],
+      [32, 574, 'Subtitle', 3],
+    ],
+  },
+  {
+    key: 'usecase-builder-2',
+    title: 'Use case: Builder (continued)',
+    parts: [
+      { file: 'use-cases/builder-2.png', crop: [0, 0, 1647, 752] },
+      {
+        file: 'use-cases/builder-3.png',
+        crop: [0, 95, 1651, 230],
+        // A sample dashboard address in place of a personal one.
+        cover: [[84, 222, 900, 26, 'https://superset.example.org/superset/dashboard/climate-health/', 90, 234, '14px Inter, "Segoe UI", Arial, sans-serif']],
+      },
+    ],
+    callouts: [
+      [400, 36, 'Content', 4],
+      [32, 858, 'Dashboard URL', 5],
+    ],
+  },
+  {
+    key: 'usecase-connect-1',
+    title: 'Use case: Connect',
+    parts: [{ file: 'use-cases/connect-1.png', crop: [0, 0, 1638, 645] }],
+    callouts: [
+      [30, 323, 'Tags', 1],
+      [30, 405, 'SDG Goals', 2],
+      [30, 488, 'Sectors', 3],
+      [30, 570, 'Geography', 4],
+    ],
+  },
+  {
+    key: 'usecase-connect-2',
+    title: 'Use case: Connect (continued)',
+    parts: [{ file: 'use-cases/connect-2.png', crop: [0, 0, 1648, 530] }],
+    callouts: [
+      [30, 44, 'Datasets', 5],
+      [30, 293, 'People & Organisations', 6],
+    ],
+  },
+  {
+    key: 'usecase-page',
+    title: 'A use case page',
+    // The whole page on dev, without the site header, breadcrumb and footer.
+    parts: [{ file: 'use-cases/page.png', crop: [0, 128, 1440, 2295] }],
+    callouts: [
+      [18, 111, 'Place, publication date, title and publisher'],
+      [18, 588, 'Cover image'],
+      [18, 961, 'Share, and the contributors'],
+      [314, 949, 'The story'],
+      [18, 1238, 'Explore the data: an embedded dashboard'],
+      [18, 1781, 'Datasets behind this story'],
+      [18, 2130, 'Tags, SDG goals and sector'],
+    ],
+  },
+  {
+    key: 'nav-user-dashboard',
+    title: 'The User Dashboard',
+    parts: [
+      {
+        file: 'navigation/user-dashboard.png',
+        crop: [0, 0, 1917, 450],
+        // The sample account's initials in place of a real one.
+        cover: [
+          [1788, 25, 32, 32, 'AV', 1804, 41, '600 12px Inter, "Segoe UI", Arial, sans-serif', { sample: [1804, 30], circle: true, color: '#0b3a66', align: 'center' }],
+          // The browser's scrollbar.
+          [4, 368, 20, 66, '', 0, 0],
+        ],
+      },
+    ],
+    callouts: [
+      [500, 357, 'Contribute individually'],
+      [1215, 357, 'Contribute as part of an organisation'],
+    ],
+  },
+  {
+    key: 'nav-org-sidebar',
+    title: 'An organisation’s dashboard sidebar',
+    parts: [
+      {
+        file: 'navigation/org-sidebar.png',
+        crop: [0, 110, 353, 618],
+        // The browser's scrollbar.
+        cover: [
+          [4, 366, 12, 64, '', 0, 0, undefined, { sample: [10, 450] }],
+          [16, 366, 2, 64, '', 0, 0, undefined, { sample: [16, 450] }],
+          [18, 366, 3, 64, '', 0, 0],
+        ],
+      },
+    ],
+    callouts: [
+      [20, 68, 'The organisation you are working for'],
+      [20, 128, 'The kinds of content you can add and manage'],
+      [20, 204, 'Admin & Members: the organisation’s team'],
+      [20, 546, 'Your profile'],
+      [20, 593, 'Back to the User Dashboard'],
+    ],
+  },
+  {
+    key: 'nav-header',
+    title: 'The header, signed in',
+    parts: [
+      {
+        file: 'navigation/header-signed-in.png',
+        crop: [0, 0, 1897, 262],
+        // A sample account in place of a real one: the avatar's initials, and the name and email in the account menu.
+        cover: [
+          [1770, 21, 31, 31, 'AV', 1785, 37, '600 12px Inter, "Segoe UI", Arial, sans-serif', { sample: [1775, 26], circle: true, color: '#0b3a66', align: 'center' }],
+          [1655, 78, 150, 20, 'Asha Verma', 1659, 88, '13px Inter, "Segoe UI", Arial, sans-serif'],
+          [1655, 98, 150, 18, 'asha@example.org', 1659, 106, '13px Inter, "Segoe UI", Arial, sans-serif'],
+        ],
+      },
+    ],
+    callouts: [
+      [1043, 62, 'Explore: Datasets, Prompts and Publications'],
+      [1370, 62, 'Sectors, Use Cases, Events, Collaboratives, Publishers and About Us'],
+      [1640, 140, 'Your account: Dashboard and Log Out'],
+      [1856, 62, 'Language'],
+    ],
+  },
+  {
+    key: 'aimodel-page',
+    title: 'An AI model page',
+    parts: [
+      {
+        file: 'ai-models/model-page.png',
+        crop: [0, 0, 1445, 842],
+        // Edit is shown only to the model's owner: the page as everyone else sees it.
+        cover: [[1268, 8, 112, 54, '', 0, 0]],
+      },
+    ],
+    callouts: [
+      [445, 92, 'AI Model, its type and domain, and the name'],
+      [565, 249, 'Publisher, primary version and last updated'],
+      [1235, 347, 'Evaluate the model on ParakhAI'],
+      [225, 421, 'Overview and Versions'],
+      [235, 522, 'What the model does, its intended use and who it is built for'],
+      [250, 772, 'Model type, domain, languages and other details'],
+    ],
+  },
+  {
     key: 'dataset-files',
     title: 'Dataset: Data Files',
     parts: [
@@ -163,13 +525,35 @@ for (const shot of SHOTS) {
     parts.forEach((p, i) => {
       const [x, y, w, h] = p.crop
       ctx.drawImage(imgs[i], x, y, w, h, 0, top, w, h)
-      for (const [cx, cy, cw, ch, text, tx, ty, font] of p.cover ?? []) {
-        ctx.fillStyle = '#ffffff'
-        ctx.fillRect(cx - x, cy - y + top, cw, ch)
-        ctx.fillStyle = '#18181b'
+      // A cover is [x, y, width, height, text, textX, textY, font?, options?]. Options: `sample` [x, y] takes the fill colour from that
+      // source pixel instead of white, `circle` fills a circle inside the box (e.g. an avatar), `color` is the text colour, `align` its
+      // alignment, `fill` a fill colour, and `blur` (px) blurs the box instead of covering it, e.g. an email address.
+      for (const [cx, cy, cw, ch, text, tx, ty, font, opts = {}] of p.cover ?? []) {
+        if (opts.blur) {
+          ctx.save()
+          ctx.beginPath()
+          ctx.rect(cx - x, cy - y + top, cw, ch)
+          ctx.clip()
+          ctx.filter = `blur(${opts.blur}px)`
+          ctx.drawImage(imgs[i], x, y, w, h, 0, top, w, h)
+          ctx.restore()
+          continue
+        }
+        if (opts.sample) {
+          const [r, g, b] = ctx.getImageData(opts.sample[0] - x, opts.sample[1] - y + top, 1, 1).data
+          ctx.fillStyle = `rgb(${r}, ${g}, ${b})`
+        } else ctx.fillStyle = opts.fill ?? '#ffffff'
+        if (opts.circle) {
+          ctx.beginPath()
+          ctx.arc(cx - x + cw / 2, cy - y + top + ch / 2, Math.min(cw, ch) / 2, 0, Math.PI * 2)
+          ctx.fill()
+        } else ctx.fillRect(cx - x, cy - y + top, cw, ch)
+        ctx.fillStyle = opts.color ?? '#18181b'
         ctx.font = font ?? '15px Inter, "Segoe UI", Arial, sans-serif'
         ctx.textBaseline = 'middle'
+        ctx.textAlign = opts.align ?? 'left'
         ctx.fillText(text, tx - x, ty - y + top)
+        ctx.textAlign = 'left'
       }
       top += h
     })
