@@ -1,9 +1,9 @@
-import { Bell, BookOpen, Building2, BriefcaseBusiness, Database, Dna, UploadCloud, Users, type LucideIcon } from 'lucide-react'
+import { Bell, BookOpen, PanelTop, Building2, BriefcaseBusiness, Database, Dna, UploadCloud, Users, type LucideIcon } from 'lucide-react'
 
 /** The Playground Hub's catalogue. Adding a playground is adding one entry here (plus a route in `App.tsx` if it is a new page):
  *  the hub, its search, its category filters and the "not built yet" page all read from this list. */
 
-export type PlaygroundCategory = 'data-discovery' | 'contribution-flows' | 'collaboratives' | 'community' | 'notifications'
+export type PlaygroundCategory = 'data-discovery' | 'contribution-flows' | 'collaboratives' | 'community' | 'notifications' | 'navigation'
 export type PlaygroundStatus = 'in-progress' | 'ready-for-review' | 'archived'
 
 export const PLAYGROUND_CATEGORIES: { key: PlaygroundCategory; label: string }[] = [
@@ -12,6 +12,7 @@ export const PLAYGROUND_CATEGORIES: { key: PlaygroundCategory; label: string }[]
   { key: 'collaboratives', label: 'Collaboratives' },
   { key: 'community', label: 'Community' },
   { key: 'notifications', label: 'Notifications' },
+  { key: 'navigation', label: 'Navigation' },
 ]
 
 export const PLAYGROUND_STATUSES: Record<PlaygroundStatus, { label: string; variant: 'warning' | 'success' | 'muted' }> = {
@@ -82,6 +83,17 @@ export const PLAYGROUNDS: PlaygroundEntry[] = [
     status: 'in-progress',
     icon: Bell,
     href: '/playground/notification-cards',
+    built: true,
+  },
+  {
+    id: 'nav-bar',
+    name: 'Navigation Bar',
+    description:
+      'Layouts for the global navigation menus (Discover, More): the earlier side categories with tiles beside the plain-column layouts, including the one now used for Discover and More (option D), all drawn from the same menu data.',
+    category: 'navigation',
+    status: 'in-progress',
+    icon: PanelTop,
+    href: '/playground/nav-bar',
     built: true,
   },
   {
