@@ -319,8 +319,8 @@ function SearchResultsPage() {
             initiated a search or browse — not on the pre-search landing
             state, per spec. */}
         {!isLanding && (
-          // Tablet and phone: three pills to a row over two rows, each a third of the search bar's width. From lg, one row.
-          <div className="grid grid-cols-3 gap-2 lg:flex lg:flex-nowrap lg:items-center" role="group" aria-label="Filter results by content type">
+          // Always one row: below lg the pills keep their natural width and the row scrolls sideways; from lg they share the width.
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]" role="group" aria-label="Filter results by content type">
             {TYPE_PILLS.map((f) => (
               <Chip
                 key={f.value}
@@ -329,7 +329,7 @@ function SearchResultsPage() {
                 onClick={() => updateParams({ type: f.value })}
                 // The pills share the width evenly so the row lines up with the search bar above it.
                 icon={f.value === 'all' ? undefined : TYPE_ICON[f.value]}
-                className="min-w-0 text-center leading-tight lg:flex-1 lg:whitespace-nowrap"
+                className="shrink-0 whitespace-nowrap text-center leading-tight lg:min-w-0 lg:flex-1"
               />
             ))}
           </div>

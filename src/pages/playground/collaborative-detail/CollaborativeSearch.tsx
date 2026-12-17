@@ -112,7 +112,7 @@ function CollaborativeSearch({
         </div>
       </form>
 
-      <div role="group" aria-label="Show" className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label="Show" className="mt-4 flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">
         {SEARCH_FILTERS.map((f) => {
           const active = filter === f.value
           return (
@@ -122,7 +122,7 @@ function CollaborativeSearch({
               aria-pressed={active}
               onClick={() => onFilterChange(f.value)}
               className={cn(
-                'rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2',
+                'shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2',
                 active ? 'border-primary bg-primary text-primary-foreground' : 'border-border-default text-text-default hover:border-primary/40 hover:text-text-brand',
               )}
             >
@@ -138,7 +138,7 @@ function CollaborativeSearch({
               aria-pressed={mine.active}
               onClick={mine.onToggle}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2',
+                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2',
                 mine.active ? 'border-primary bg-primary text-primary-foreground' : 'border-border-default text-text-default hover:border-primary/40 hover:text-text-brand',
               )}
             >

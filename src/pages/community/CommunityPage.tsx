@@ -219,7 +219,7 @@ function CommunityPage() {
           ariaLabel="Search the community directory"
           size="md"
         />
-        <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap" role="group" aria-label="Show">
+        <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]" role="group" aria-label="Show">
           {TABS.map((t) => (
             <Chip
               key={t.value}
@@ -227,7 +227,7 @@ function CommunityPage() {
               pressed={tab === t.value}
               onClick={() => update({ tab: t.value })}
               icon={t.icon}
-              className="min-w-0 whitespace-nowrap lg:flex-1"
+              className="shrink-0 whitespace-nowrap lg:min-w-0 lg:flex-1"
             />
           ))}
         </div>

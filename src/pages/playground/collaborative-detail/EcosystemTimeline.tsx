@@ -70,9 +70,9 @@ function Hub({ hub, className }: { hub: EcosystemHub; className?: string }) {
   )
 }
 
-function Label({ node, align = 'center' }: { node: EcosystemNode; align?: 'center' | 'start' }) {
+function Label({ node, align = 'center' }: { node: EcosystemNode; align?: 'center' | 'start' | 'end' }) {
   return (
-    <span className={cn('block min-w-0 px-1 md:px-0 lg:px-1', align === 'center' ? 'text-center' : 'text-left')}>
+    <span className={cn('block min-w-0 px-1 md:px-0 lg:px-1', align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : 'text-left')}>
       <span className="block text-sm font-semibold leading-tight text-text-brand md:text-[13px] lg:text-base">{node.label}</span>
       <span className="mt-1 block text-xs leading-snug text-text-subdued lg:text-sm">{node.caption}</span>
     </span>
@@ -135,22 +135,33 @@ function EcosystemTimeline({ nodes, hub, label }: { nodes: EcosystemNode[]; hub:
         </li>
       </ol>
 
-      {/* Below md: the same nodes in the same order as a vertical, connected list, ending in the circle. */}
+      {/* Below md: the same nodes in the same order, down a centred line and alternating left and right of it, ending in the circle. */}
       <ol aria-label={label} className="flex flex-col md:hidden">
-        {nodes.map((node, i) => (
-          <li key={node.key} className="relative flex items-center gap-4 py-4 pl-7">
-            <span aria-hidden="true" className={cn('absolute left-[5px] w-px', LINE, i === 0 ? 'bottom-0 top-1/2' : 'inset-y-0')} />
-            <span aria-hidden="true" className={cn('absolute left-0 top-1/2 -translate-y-1/2', DOT)} />
-            <IconCircle icon={node.icon} className="size-12" />
-            <Label node={node} align="start" />
-          </li>
-        ))}
-        <li className="relative flex flex-col items-center pl-7 pt-2">
-          <span aria-hidden="true" className={cn('absolute left-[5px] top-0 h-12 w-px', LINE)} />
-          <span aria-hidden="true" className="absolute left-0 top-12 size-3 -translate-y-1/2 rounded-full bg-border-strong/60" />
-          <div className="w-full max-w-[15rem] px-6 py-10">
-            <Hub hub={hub} />
-          </div>
+        {nodes.map((node, i) => {
+          const left = i % 2 === 0
+          return (
+            <li key={node.key} className="relative grid grid-cols-2 py-4">
+              <span aria-hidden="true" className={cn('absolute left-1/2 w-px -translate-x-1/2', LINE, i === 0 ? 'bottom-0 top-1/2' : 'inset-y-0')} />
+              <span aria-hidden="true" className={cn('absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2', DOT)} />
+              {left ? (
+                <div className="col-start-1 flex items-center justify-end gap-3 pr-6">
+                  <Label node={node} align="end" />
+                  <IconCircle icon={node.icon} className="size-12" />
+                </div>
+              ) : (
+                <div className="col-start-2 flex items-center gap-3 pl-6">
+                  <IconCircle icon={node.icon} className="size-12" />
+                  <Label node={node} align="start" />
+                </div>
+              )}
+            </li>
+          )
+        })}
+        {/* The line comes straight down the centre and ends at the circle's edge. */}
+        <li className="relative py-10">
+          <span aria-hidden="true" className={cn('absolute left-1/2 top-0 h-10 w-px -translate-x-1/2', LINE)} />
+          <span aria-hidden="true" className="absolute left-1/2 top-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-border-strong/60" />
+          <Hub hub={hub} className="mx-auto !w-48" />
         </li>
       </ol>
     </>
