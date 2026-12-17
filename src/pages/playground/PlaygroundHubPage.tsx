@@ -26,6 +26,7 @@ const CATEGORY_TINT: Record<PlaygroundCategory, string> = {
   collaboratives: 'bg-chart-3/10 text-chart-3',
   community: 'bg-chart-2/10 text-chart-2',
   notifications: 'bg-chart-5/10 text-chart-5',
+  navigation: 'bg-chart-6/10 text-chart-6',
 }
 
 type CategoryFilter = PlaygroundCategory | 'all'
