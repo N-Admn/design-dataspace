@@ -46,7 +46,7 @@ function DatasetApplications({ datasetId }: { datasetId: string }) {
 
       {/* The same chips as a collaborative's Explore section: All, then one for each kind that has something. */}
       {groups.length > 1 && (
-        <div role="group" aria-label="Show" className="mt-4 flex flex-wrap gap-2">
+        <div role="group" aria-label="Show" className="mt-4 flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">
           {[{ value: 'all' as const, label: 'All' }, ...groups.map((g) => ({ value: g.kind, label: g.title }))].map((chip) => {
             const active = filter === chip.value
             return (
@@ -56,7 +56,7 @@ function DatasetApplications({ datasetId }: { datasetId: string }) {
                 aria-pressed={active}
                 onClick={() => setFilter(chip.value)}
                 className={cn(
-                  'rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2',
+                  'shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2',
                   active ? 'border-primary bg-primary text-primary-foreground' : 'border-border-default text-text-default hover:border-primary/40 hover:text-text-brand',
                 )}
               >
