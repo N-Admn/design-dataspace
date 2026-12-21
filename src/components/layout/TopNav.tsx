@@ -25,7 +25,7 @@ import {
   type NavGroup,
   type NavLink,
 } from '@/components/layout/global-nav-config'
-import { ColumnsMenu } from '@/components/layout/ColumnsMenu'
+import { ColumnsMenu, ColumnsMenuRow } from '@/components/layout/ColumnsMenu'
 import { ContributorAvatars } from '@/components/layout/ContributorAvatars'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -568,7 +568,7 @@ function AccordionSection({
           id={`mobile-${id}-panel`}
           role="region"
           aria-labelledby={`mobile-${id}-trigger`}
-          className="pb-2"
+          className="pb-3"
         >
           {children}
         </div>
@@ -762,13 +762,14 @@ function TopNav() {
           >
             {DISCOVER_GROUPS.map((group) => (
               <div key={group.heading} className="pb-1">
-                <h3 className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-text-brand">
+                <h3 className="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-wide text-text-subdued">
                   {group.heading}
                 </h3>
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <li key={item.label}>
-                      <NavTile
+                      <ColumnsMenuRow
+                        className="px-3 py-2.5"
                         item={item}
                         active={pathname === item.to}
                         onNavigate={closeAll}
@@ -779,11 +780,16 @@ function TopNav() {
                 </ul>
               </div>
             ))}
-            <div className="mt-2 flex flex-col gap-3 border-t border-border-default px-3 pt-4">
+            <div className="mx-3 mb-2 mt-4 flex flex-col gap-4 border-t border-border-default pt-5">
               <div className="flex items-center gap-3">
                 <ContributorAvatars />
-                <span className="text-sm font-semibold text-text-default">
-                  Contribute to CivicDataSpace
+                <span className="flex flex-col">
+                  <span className="text-sm font-semibold text-text-default">
+                    Contribute to CivicDataSpace
+                  </span>
+                  <span className="text-xs text-text-subdued">
+                    Share datasets, use cases and civic resources
+                  </span>
                 </span>
               </div>
               <Button type="button" onClick={contribute} className="w-full">
@@ -837,13 +843,14 @@ function TopNav() {
           >
             {MORE_GROUPS.map((group) => (
               <div key={group.heading} className="pb-1">
-                <h3 className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-text-brand">
+                <h3 className="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-wide text-text-subdued">
                   {group.heading}
                 </h3>
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <li key={item.label}>
-                      <NavTile
+                      <ColumnsMenuRow
+                        className="px-3 py-2.5"
                         item={item}
                         active={pathname === item.to}
                         onNavigate={closeAll}
@@ -857,6 +864,7 @@ function TopNav() {
           </AccordionSection>
 
           {/* Below lg the translate icon leaves the header; the same picker opens from here. */}
+          <div className="border-t border-border-default">
           <button
             type="button"
             onClick={() => {
@@ -864,7 +872,7 @@ function TopNav() {
               setLanguageOpen(true)
             }}
             aria-haspopup="dialog"
-            className={cn(ACCORDION_ROW, 'justify-start gap-3 normal-case')}
+            className={cn(ACCORDION_ROW, 'justify-start gap-2.5 normal-case')}
           >
             <IndicTranslateIcon
               className="size-5 shrink-0 text-[var(--border-strong)]"
@@ -872,6 +880,7 @@ function TopNav() {
             />
             Language
           </button>
+          </div>
         </DialogContent>
       </Dialog>
 

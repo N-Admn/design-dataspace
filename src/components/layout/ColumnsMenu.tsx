@@ -18,7 +18,7 @@ const PICTURES: Record<string, string> = { Knowledge: knowledgePicture, Stories:
 /** Soft tints for the picture slots, one per column in turn. */
 const IMAGE_TINTS = ['bg-action-primary-default/5', 'bg-surface-warning/20', 'bg-surface-critical/5']
 
-function Row({ item, active, onNavigate, onAction }: { item: NavLink; active: boolean; onNavigate: () => void; onAction?: (action: NonNullable<NavLink['action']>) => void }) {
+function Row({ item, active, onNavigate, onAction, className }: { item: NavLink; active: boolean; onNavigate: () => void; onAction?: (action: NonNullable<NavLink['action']>) => void; className?: string }) {
   const Icon = item.icon
   const body = (
     <>
@@ -29,20 +29,20 @@ function Row({ item, active, onNavigate, onAction }: { item: NavLink; active: bo
   )
   if (item.action) {
     return (
-      <button type="button" onClick={() => onAction?.(item.action!)} className={cn(ROW, 'w-full text-left')}>
+      <button type="button" onClick={() => onAction?.(item.action!)} className={cn(ROW, 'w-full text-left', className)}>
         {body}
       </button>
     )
   }
   if (!item.to) {
     return (
-      <div aria-disabled="true" className={cn(ROW, 'cursor-not-allowed opacity-60 hover:bg-transparent hover:text-text-default')}>
+      <div aria-disabled="true" className={cn(ROW, 'cursor-not-allowed opacity-60 hover:bg-transparent hover:text-text-default', className)}>
         {body}
       </div>
     )
   }
   return (
-    <Link to={item.to} onClick={onNavigate} aria-current={active ? 'page' : undefined} className={cn(ROW, 'aria-[current=page]:bg-surface-subdued')}>
+    <Link to={item.to} onClick={onNavigate} aria-current={active ? 'page' : undefined} className={cn(ROW, 'aria-[current=page]:bg-surface-subdued', className)}>
       {body}
     </Link>
   )
@@ -122,4 +122,4 @@ function ColumnsMenu({
   )
 }
 
-export { ColumnsMenu }
+export { ColumnsMenu, Row as ColumnsMenuRow }
