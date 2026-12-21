@@ -25,6 +25,8 @@ import {
   type NavGroup,
   type NavLink,
 } from '@/components/layout/global-nav-config'
+import { ColumnsMenu, ColumnsMenuRow } from '@/components/layout/ColumnsMenu'
+import { ContributorAvatars } from '@/components/layout/ContributorAvatars'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import {
@@ -351,27 +353,6 @@ function NavTile({
   )
 }
 
-// Mock contributor photos (the first two are the mock-member avatars in the organisation workspace data;
-// the prototype has no real contributors to show).
-const pexels = (id: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop`
-const CONTRIBUTOR_AVATARS = [pexels(220453), pexels(1858175), pexels(2379004)]
-
-function ContributorAvatars() {
-  return (
-    <div className="flex shrink-0 -space-x-2" aria-hidden="true">
-      {CONTRIBUTOR_AVATARS.map((src) => (
-        <img
-          key={src}
-          src={src}
-          alt=""
-          className="size-9 rounded-full bg-muted object-cover ring-2 ring-surface-default"
-        />
-      ))}
-    </div>
-  )
-}
-
 const CATEGORY_TAB =
   'type-heading-1 w-full rounded-md px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
@@ -587,7 +568,7 @@ function AccordionSection({
           id={`mobile-${id}-panel`}
           role="region"
           aria-labelledby={`mobile-${id}-trigger`}
-          className="pb-2"
+          className="pb-3"
         >
           {children}
         </div>
@@ -697,9 +678,10 @@ function TopNav() {
               active={isDiscoverActive}
               menus={menus}
             >
-              <CategoryMenu
+              <ColumnsMenu
+                captions
+                dividers
                 groups={DISCOVER_GROUPS}
-                ariaLabel="Discover categories"
                 pathname={pathname}
                 onNavigate={closeAll}
                 onContribute={contribute}
@@ -714,9 +696,10 @@ function TopNav() {
               <FeaturedCollaborativesMenu onNavigate={closeAll} />
             </NavMenu>
             <NavMenu id="more" label="More" active={isMoreActive} menus={menus}>
-              <CategoryMenu
+              <ColumnsMenu
+                captions
+                dividers
                 groups={MORE_GROUPS}
-                ariaLabel="More categories"
                 pathname={pathname}
                 onNavigate={closeAll}
                 onContribute={contribute}
@@ -779,13 +762,14 @@ function TopNav() {
           >
             {DISCOVER_GROUPS.map((group) => (
               <div key={group.heading} className="pb-1">
-                <h3 className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-text-brand">
+                <h3 className="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-wide text-text-subdued">
                   {group.heading}
                 </h3>
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <li key={item.label}>
-                      <NavTile
+                      <ColumnsMenuRow
+                        className="px-3 py-2.5"
                         item={item}
                         active={pathname === item.to}
                         onNavigate={closeAll}
@@ -796,11 +780,16 @@ function TopNav() {
                 </ul>
               </div>
             ))}
-            <div className="mt-2 flex flex-col gap-3 border-t border-border-default px-3 pt-4">
+            <div className="mx-3 mb-2 mt-4 flex flex-col gap-4 border-t border-border-default pt-5">
               <div className="flex items-center gap-3">
                 <ContributorAvatars />
-                <span className="text-sm font-semibold text-text-default">
-                  Contribute to CivicDataSpace
+                <span className="flex flex-col">
+                  <span className="text-sm font-semibold text-text-default">
+                    Contribute to CivicDataSpace
+                  </span>
+                  <span className="text-xs text-text-subdued">
+                    Share datasets, use cases and civic resources
+                  </span>
                 </span>
               </div>
               <Button type="button" onClick={contribute} className="w-full">
@@ -854,13 +843,14 @@ function TopNav() {
           >
             {MORE_GROUPS.map((group) => (
               <div key={group.heading} className="pb-1">
-                <h3 className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-text-brand">
+                <h3 className="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-wide text-text-subdued">
                   {group.heading}
                 </h3>
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <li key={item.label}>
-                      <NavTile
+                      <ColumnsMenuRow
+                        className="px-3 py-2.5"
                         item={item}
                         active={pathname === item.to}
                         onNavigate={closeAll}
@@ -874,6 +864,7 @@ function TopNav() {
           </AccordionSection>
 
           {/* Below lg the translate icon leaves the header; the same picker opens from here. */}
+          <div className="border-t border-border-default">
           <button
             type="button"
             onClick={() => {
@@ -881,7 +872,7 @@ function TopNav() {
               setLanguageOpen(true)
             }}
             aria-haspopup="dialog"
-            className={cn(ACCORDION_ROW, 'justify-start gap-3 normal-case')}
+            className={cn(ACCORDION_ROW, 'justify-start gap-2.5 normal-case')}
           >
             <IndicTranslateIcon
               className="size-5 shrink-0 text-[var(--border-strong)]"
@@ -889,6 +880,7 @@ function TopNav() {
             />
             Language
           </button>
+          </div>
         </DialogContent>
       </Dialog>
 
@@ -901,4 +893,4 @@ function TopNav() {
   )
 }
 
-export { TopNav }
+export { TopNav, CategoryMenu }
